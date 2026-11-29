@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年11月29日 · 星期日 · 早上好</p>
+    <p class="stats">约 10 分钟读完 · 47 个信息源 · 1444 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.france24.com/en/gaza-strike-kills-two-doctors-without-borders-staff-israel-links-to-hamas" target="_blank" rel="noopener noreferrer">加沙空袭造成两名无国界医生组织工作人员死亡，以色列称其与哈马斯有联系</a>
+          <span class="top-source">France 24</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.theguardian.com/world/2026/nov/28/guatemala-climate-crisis-trump-deportation-crackdown" target="_blank" rel="noopener noreferrer">特朗普的严厉打击粉碎了美国对因气候危机而流离失所的危地马拉人的希望</a>
+          <span class="top-source">The Guardian · World</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261127-%E7%BE%8E%E5%86%9C%E6%B0%91%E5%BF%A7%E7%89%B9%E6%9C%97%E6%99%AE%E5%85%B3%E7%A8%8E%E6%8E%AA%E6%96%BD%E5%B0%86%E4%BD%BF%E5%87%BA%E5%8F%A3%E5%8F%97%E9%98%BB%E5%8F%8A%E6%88%90%E6%9C%AC%E4%B8%8A%E5%8D%87" target="_blank" rel="noopener noreferrer">美农民忧特朗普关税措施将使出口受阻及成本上升</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.space.com/astronomy/moon/how-moon-dust-and-recycled-cardboard-could-help-nasa-build-its-lunar-base" target="_blank" rel="noopener noreferrer">月球尘埃和再生纸板如何帮助NASA建造月球基地</a>
+          <span class="top-source">Space.com</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.chinanews.com.cn/gn/2026/11-29/10739476.shtml" target="_blank" rel="noopener noreferrer">国台办发言人就台湾地区“九合一”选举结果答记者问</a>
+          <span class="top-source">中新网 · 国内</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/11-29/10739476.shtml" target="_blank" rel="noopener noreferrer">国台办发言人就台湾地区“九合一”选举结果答记者问</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">国务院台办发言人张晗29日就28日进行的台湾地区“九合一”选举结果答记者问表示，我们注意到了有关情况。要和平、要发展、要交流、要合作是岛内主流民意，两岸同胞对加强两岸交流合作、维护台海和平稳定有共同期盼。无论岛内政治格局怎么变化，都改变不了两岸关系向前发展的方向和趋势，更阻挡不了祖国必须统一、也必然统一的历史大势。我们将继续坚持一个中国原则和“九二共识”，团结广大台湾同胞，深化两岸交流合作、融合发展，坚决打击“台独”分裂势力，反对外部势力干涉，坚定推动两岸关系和平发展、推进祖国统一大业。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/11-29/10739486.shtml" target="_blank" rel="noopener noreferrer">国有可移动革命文物达151万余件/套</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>17 分钟前</span></div>
+          <p class="summary">本报广州11月28日电 (记者王珏、贺林平)国家文物局主办的全国革命纪念馆高质量发展论坛日前在广州举行，记者获悉：目前，我国革命文物资源底数基本摸清，国有可移动革命文物共计151万余件/套，其中馆藏一、二、三级革命文物23万余件/套，珍贵文物占比15%。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E6%94%BF%E6%B2%BB/20261128-%E5%BD%AD%E5%8D%9A-%E5%9C%A8%E4%B8%8E%E9%BB%84%E4%B9%90%E6%9C%89%E5%AF%86%E5%88%87%E5%85%B3%E8%81%94%E7%9A%84%E4%B8%AD%E5%9B%BD%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%86%85%EF%BC%8C%E9%A6%96%E6%AC%A1%E5%8F%91%E7%8E%B0%E8%8B%B1%E4%BC%9F%E8%BE%BE%E6%9C%80%E5%85%88%E8%BF%9B%E7%9A%84blackwell%E8%8A%AF%E7%89%87" target="_blank" rel="noopener noreferrer">彭博：在与黄乐有密切关联的中国数据中心内，首次发现英伟达最先进的Blackwell芯片</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>11 小时前</span></div>
+          <p class="summary">彭博社周五（11月27日）披露，在上海一座与黄乐及Megaspeed有关联的数据中心里，发现了由两家中国企业部署了英伟达最先进的Blackwell系列芯片产品，而在没有美国政府许可的情况下，向中国出口这类产品始终属于违法行为。特朗普曾明确表示，现阶段不希望这类芯片流入中国。这些芯片目前被OpenAI和Anthropic等企业用于训练最先进的人工智能模型。黄仁勋也曾表示，这类设备体积巨大，不容易被走私。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.theguardian.com/australia-news/live/2026/nov/29/victorian-election-live-results-updates-premier-jess-wilson-ben-carroll-liberals-one-nation-2026-votes-latest-news-ntwnfb" target="_blank" rel="noopener noreferrer">2026年维多利亚州选举实时结果：绿党领袖表示，“历史性”的结果可能使他们成为反对党；帕特森表示，工党品牌因联邦预算而“受损”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>The Guardian · World</span><span class="dot">·</span><span>29 分钟前</span></div>
+          <p class="summary">Full report: Victorian Coalition wins majority government as Labor suffers historic defeat Victoria election live results: votes tracker, map and seat counts ‘Worse than anyone feared’: how Victorian Labor unravelled after 12 years in government Jess Wilson’s…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gj/2026/11-29/10739482.shtml" target="_blank" rel="noopener noreferrer">俄媒：俄罗斯堪察加半岛发生6.2级地震</a></h3>
+          <div class="meta"><span>中新网 · 国际</span><span class="dot">·</span><span>33 分钟前</span></div>
+          <p class="summary">中新网11月29日电 综合俄罗斯媒体报道，俄罗斯科学院“统一地球物理局”堪察加分部表示，俄远东堪察加半岛发生6.2级地震。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/034/059.htm" target="_blank" rel="noopener noreferrer">金山办公陈旺：WPS 鸿蒙移动端安装量达 8219 万，PC 及平板端安装量达 600 万</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>2 分钟前</span></div>
+          <p class="summary">IT之家 11 月 29 日消息，11 月 28 日，2026 开源鸿蒙技术大会在南京扬子江国际会议中心落幕。本次大会由开源鸿蒙项目群技术指导委员会（TSC）主办，华为承办，通过 1 场主论坛、20 场分论坛及创新成果展区，展示了开源鸿蒙在 AI Agent、具身智能、跨平台框架等前沿方向的最新进展。 ▲ 图源：OpenAtom OpenHarmony 开放原子开源基金会 金山办公研发总监陈旺带来《以性能突破与 AI 创新，助力办公体验再升级》实践报告。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/034/056.htm" target="_blank" rel="noopener noreferrer">三星自研人形机器人将于 CES 2027 首秀，主打“进厂打工”能力</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>17 分钟前</span></div>
+          <p class="summary">IT之家 11 月 29 日消息，韩媒《电子新闻》今天（29 日）上午报道称，三星电子将于明年 1 月在美国拉斯维加斯举行的 CES 2027 上首次展示自主研发的人形机器人，这也是今年 7 月成立的 CEO 直属机器人体验（RX）业务推进室交出的首份成果。 三星不打算以炫目的机器人动作作为卖点，而是希望凭借机器人 在工厂执行实际作业的能力 ，迈出商业化的第一步。 26 日，三星电子董事会赴位于首尔牛眠洞的首尔研发园区，观看 RX 业务推进室的人形机器人演示，了解研发进展。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.macrumors.com/2026/11/28/apple-now-repairs-iphone-duo-cracked-screen/" target="_blank" rel="noopener noreferrer">苹果现致力于维修屏幕破裂的iPhone Duo，而非直接更换</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>MacRumors</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">If your iPhone Duo experiences the inner display cracking issue , be aware that Apple may repair your device rather than replace it entirely at this point.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/cj/2026/11-29/10739487.shtml" target="_blank" rel="noopener noreferrer">A股利好来了：重要调整明起实施，近4000亿增量资金即将进场</a></h3>
+          <div class="meta"><span>中新网 · 财经</span><span class="dot">·</span><span>15 分钟前</span></div>
+          <p class="summary">11月22日，为加强融资融券逆周期调节，促进融资融券业务健康平稳发展，经中国证监会批准，沪深北交易所发布《关于调整融资保证金比例等相关安排的通知》，将融资保证金比例下限从100%降低至80%，此次调整将自2026年11月30日起实施。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/cj/2026/11-29/10739479.shtml" target="_blank" rel="noopener noreferrer">海南自贸港封关近一年 整体运行平稳有序</a></h3>
+          <div class="meta"><span>中新网 · 财经</span><span class="dot">·</span><span>54 分钟前</span></div>
+          <p class="summary">中新网海口11月29日电 (记者 王子谦)28日举行的“高标准建设海南自由贸易港”(西安市)专场新闻发布会上，海南省委常委、宣传部部长，省委新闻发言人王斌说，自2025年12月18日海南自贸港封关以来，物畅其流、人享其行、流量集聚等成效初显，顺利实现整体运行平稳有序目标。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.space.com/technology/drones/a-serious-drone-shortage-is-brewing-these-are-the-six-black-friday-drone-deals-youll-want-to-grab-now" target="_blank" rel="noopener noreferrer">一场严重的无人机短缺正在酝酿之中。以下是您现在就想抢购的六款黑色星期五无人机特惠产品</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Space.com</span><span class="dot">·</span><span>9 小时前</span></div>
+          <p class="summary">Whether you&#x27;re new to drone flying or a seasoned flyer, Black Friday is your chance to save some serious money on the best drones . We&#x27;ve seen some major discounts on a host of high-flying gadgets, including several of our experts&#x27; favorites.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.space.com/stargazing/skywatching-kit/skip-black-friday-shopping-win-a-dwarf-mini-telescope" target="_blank" rel="noopener noreferrer">厌倦了把所有钱都花在黑色星期五的优惠上？我们的免费赠品让您有机会赢得一台Dwarf Mini智能望远镜</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Space.com</span><span class="dot">·</span><span>8 小时前</span></div>
+          <p class="summary">Hello Space fans! Are you tired of all the Black Friday deals or think that they just aren&#x27;t cutting the mustard this year? We have the solution.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/lando-norris-shocked-by-dominant-mercedes-at-f1s-qatar-gp/10878824/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">兰多·诺里斯对梅赛德斯车队在F1卡塔尔大奖赛上的统治表现感到“震惊”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">Lando Norris has been left ‘shocked’ by Mercedes’ pace at the Qatar Grand Prix, adding it gives McLaren a “good indication” for the level it needs to be at in the 2027 Formula 1 season.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.theguardian.com/sport/live/2026/nov/28/qatar-grand-prix-formula-1-qualifying-live" target="_blank" rel="noopener noreferrer">卡塔尔大奖赛：乔治·拉塞尔从基米·安东内利手中夺得F1杆位——赛事回顾</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>The Guardian · Sport</span><span class="dot">·</span><span>5 小时前</span></div>
+          <p class="summary">Russell faster by 0.128 in Mercedes front-row lockout Lando Norris third with Oscar Piastri fourth Oscar Piastri chatting to Ted Kravitz. Says McLaren are on the right path, but still work to be done. He will be having his first Christmas outside Australia.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/betting/news/2026-nba-betting-promos-get-almost-4000-in-bonuses-from-top-online-betting-apps-sportsbooks-for-nov-28/" target="_blank" rel="noopener noreferrer">2026年NBA投注优惠：11月28日从顶级在线投注应用程序、体育博彩公司获得近4,000美元的奖金</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>9 小时前</span></div>
+          <p class="summary">Top NBA betting apps include DraftKings, FanDuel, BetMGM, bet365, Caesars, Fanatics Sportsbook and Hard Rock Bet</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.animenewsnetwork.com/news/2026-11-28/the-eminence-in-shadow-phantom-echoes-game-to-launch-on-may-13/.244274" target="_blank" rel="noopener noreferrer">《影之实力者！幻影回响》游戏将于5月13日上线</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Anime News Network</span><span class="dot">·</span><span>54 分钟前</span></div>
+          <p class="summary">Game to run on PS5, Switch 2, PC</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.polygon.com/driving-rogue-steam-racing-game/" target="_blank" rel="noopener noreferrer">《Balatro》与《Burnout》在Steam最新“好评如潮”的黑马游戏中相遇</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Polygon</span><span class="dot">·</span><span>39 分钟前</span></div>
+          <p class="summary">Driving Rogue is a stunning new Steam roguelike driving game that&#x27;s become one of the best-rated new Steam games.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://variety.com/2026/film/markets-festivals/indonesian-film-crews-amar-bank-cash-flow-gaps-jaff-market-1236960162/" target="_blank" rel="noopener noreferrer">印度尼西亚电影摄制组、Amar Bank在JAFF市场解决现金流缺口问题</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Variety</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">Three Indonesian guilds representing editors, cinematographers and casting directors joined Amar Bank, the major sponsor of the 2026 JAFF Market, on a panel exploring how Amar Bank Bisnis, the bank’s digital accounting tool, could bring more transparency to in…</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 09:40（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>4 个源暂时不可用</summary><pre>NASA：HTTP 429
+ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>
