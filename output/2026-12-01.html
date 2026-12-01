@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年12月1日 · 星期二 · 早上好</p>
+    <p class="stats">约 9 分钟读完 · 48 个信息源 · 1476 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.france24.com/en/middle-east/20261130-board-of-peace-officials-brief-trump-as-israel-approves-international-stabilisation-force-in-gaza" target="_blank" rel="noopener noreferrer">和平委员会官员向特朗普通报情况，以色列批准向加沙部署外国维和人员</a>
+          <span class="top-source">France 24</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.chinanews.com.cn/gj/2026/12-01/10740375.shtml" target="_blank" rel="noopener noreferrer">马克龙喊话特朗普：不要“干涉”法国总统选举</a>
+          <span class="top-source">中新网 · 国际</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E8%A6%81%E9%97%BB%E8%A7%A3%E8%AF%B4/20261130-%E7%89%B9%E6%9C%97%E6%99%AE%E6%AC%B2%E6%B7%B1%E5%9C%B3%E4%BC%9A%E6%99%A4%E9%87%91%E6%AD%A3%E6%81%A9%E8%90%BD%E7%A9%BA%E4%B8%8D%E8%B6%B3%E4%B8%A4%E5%91%A8%EF%BC%8C%E9%87%91%E6%AD%A3%E6%81%A9%E8%B5%B4%E5%8D%8E%E5%9B%BD%E4%BA%8B%E8%AE%BF%E9%97%AE" target="_blank" rel="noopener noreferrer">特朗普欲深圳会晤金正恩落空不足两周，金正恩赴华国事访问</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.bloomberg.com/news/videos/2026-12-01/us-china-trade-tensions-simmer-ahead-of-g20-summit-video" target="_blank" rel="noopener noreferrer">G20峰会前夕，中美贸易紧张局势暗潮涌动</a>
+          <span class="top-source">Bloomberg · Markets</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.chinanews.com.cn/gn/2026/12-01/10740399.shtml" target="_blank" rel="noopener noreferrer">第一观察｜习近平主席贺信传递非遗保护传承利用的中国智慧</a>
+          <span class="top-source">中新网 · 国内</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-01/10740399.shtml" target="_blank" rel="noopener noreferrer">第一观察｜习近平主席贺信传递非遗保护传承利用的中国智慧</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>56 分钟前</span></div>
+          <p class="summary">11月30日，联合国教科文组织第21届非遗大会在福建厦门开幕，这是非遗大会首次在中国召开。习近平主席专门发来贺信。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-01/10740441.shtml" target="_blank" rel="noopener noreferrer">我国成功发射天罡系统01组卫星</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>7 分钟前</span></div>
+          <p class="summary">中新网北京12月1日电 (马帅莎 李宸)北京时间12月1日9时49分，我国太原卫星发射中心在广东阳江附近海域使用力箭一号遥十七运载火箭，成功将天罡系统01组卫星发射升空，卫星顺利进入预定轨道，发射任务取得圆满成功。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E8%A6%81%E9%97%BB%E8%A7%A3%E8%AF%B4/20261130-%E7%89%B9%E6%9C%97%E6%99%AE%E6%AC%B2%E6%B7%B1%E5%9C%B3%E4%BC%9A%E6%99%A4%E9%87%91%E6%AD%A3%E6%81%A9%E8%90%BD%E7%A9%BA%E4%B8%8D%E8%B6%B3%E4%B8%A4%E5%91%A8%EF%BC%8C%E9%87%91%E6%AD%A3%E6%81%A9%E8%B5%B4%E5%8D%8E%E5%9B%BD%E4%BA%8B%E8%AE%BF%E9%97%AE" target="_blank" rel="noopener noreferrer">特朗普欲深圳会晤金正恩落空不足两周，金正恩赴华国事访问</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>9 小时前</span></div>
+          <p class="summary">中国和朝鲜官方30日证实了此前数小时韩国媒体根据各种迹象做出的猜测，朝鲜领导人金正恩30日下午启程，前往中国。根据中国外交部发言人郭嘉堃30日在例行记者会上的表述，金正恩应中国国家主席习近平之邀，对中国展开国事访问，与中国领导人“就中朝关系及共同关心的问题交换意见”。这将是金正恩在不到两个月的时间内第二次前往中国。而金正恩此次国事访问发生在美国总统特朗普本想借亚太经合组织深圳峰会，与金正恩会面在中国再度会晤却没有成功的不足两周之后。中国中国国家主席习近平还将在两周后的20国集团迈阿密峰会期间与特朗普再度会谈。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261130-%E6%B0%91%E4%B8%BB%E5%85%9A%E5%87%86%E5%A4%87%E5%9B%BD%E4%BC%9A%E6%8B%B7%E9%97%AE%E9%BB%84%E4%BB%81%E5%8B%8B-%E5%85%B1%E5%92%8C%E5%85%9A%E7%AA%81%E7%BC%A9%E5%B0%8F%E8%B4%A8%E8%AF%A2%E8%8C%83%E5%9B%B4-%E6%83%85%E6%8A%A5%E5%A7%94%E5%91%98%E4%BC%9A%E9%81%AD%E6%8E%92%E9%99%A4" target="_blank" rel="noopener noreferrer">民主党准备国会拷问黄仁勋 共和党突缩小质询范围 情报委员会遭排除</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">美国英伟达（Nvidia）执行长黄仁勋本周赴国会接受质询前，调查安排突然出现变化。众议院情报委员会将不再参与原定周二举行的闭门访谈，意味原本准备追问黄仁勋与涉嫌中国间谍黄乐关系的民主党首席议员海姆斯（Jim Himes），以及情报委员会共和党主席克劳福德（Rick Crawford），都无法直接参与这场质询。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">朝鲜的金正恩将对中国进行国事访问</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>BBC World</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">This would mark Kim&#x27;s second meeting with Xi Jinping this year, after Xi&#x27;s trip to Pyongyang in June.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/034/811.htm" target="_blank" rel="noopener noreferrer">苹果升级对 OpenAI 的诉讼，指控前高管唐坦离职前拷贝了数万份机密文件</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>38 分钟前</span></div>
+          <p class="summary">IT之家 12 月 1 日消息，苹果正在升级和 OpenAI 的法律纠纷，于当地时间周一提交了修改诉状草案。 苹果在文件中指控，OpenAI 硬件负责人唐坦（Tang Tan）在 2024 年离职前不久，借助迁移助理工具， 把数万份机密文件以及他在苹果的全部工作邮箱内容复制到了一台个人 MacBook Air 上 。 苹果称，法院下令开展的证据开示，帮助取证专家查到唐坦离职之后还访问过数百份机密文件。 唐坦曾在苹果任职 24 年，担任 iPhone 与 Apple Watch 产品设计副总裁。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/034/787.htm" target="_blank" rel="noopener noreferrer">把算力部署到水上，三星重工业瞄准全球首个大型浮式数据中心订单</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">IT之家 12 月 1 日消息，据彭博社今天（1 日）凌晨报道，韩国造船企业三星重工业有望拿下美国首个大型浮式数据中心项目订单。 在数据中心面临的反对压力愈发增加之时，这种新模式将提供另一种选择。目前， 全球还没有大型浮式数据中心投入运营 。这类设施既可以建在海上，也可以部署于湖泊或河流中。 三星重工业未来业务部门负责人、执行副总裁金庆熙在接受采访时透露，计划建在得克萨斯州一条河流上的浮式数据中心，其基本设计已接近完成。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ifanr.com/1696015?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">早报｜曝iPhone Duo小幅减产/Claude宣布推迟新模型训练/AI素养将纳入中小学综合素质评价</a></h3>
+          <div class="meta"><span>爱范儿</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">· Google 承认误封开发者账号，将扩大短信自助解封范围 · Cursor 桌面版更名为 Grok Build · 奕境汽车与宇树签约，机器人将进店做导购 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/cj/2026/12-01/10740434.shtml" target="_blank" rel="noopener noreferrer">货币政策收紧改写AI融资前景</a></h3>
+          <div class="meta"><span>中新网 · 财经</span><span class="dot">·</span><span>16 分钟前</span></div>
+          <p class="summary">发达经济体两大央行日前对人工智能(AI)融资发出警示。随着全球主要经济体货币政策收紧，高利率持续推升债务成本，令科技企业积累多年的隐形账单问题凸显，AI融资前景正变得日益复杂。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/525a1f3d-6348-4b15-8f0f-d36919c108e7?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Anthropic发现了一种解决加密中使用的复杂数学问题的理论方法</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>16 分钟前</span></div>
+          <p class="summary">AI start-up’s announcement sparks security concerns from global cryptographers</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.sciencedaily.com/releases/2026/11/261128193125.htm" target="_blank" rel="noopener noreferrer">普林斯顿科学家打造出使用活体脑细胞的计算机，有望改变人工智能</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>ScienceDaily</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">Princeton scientists have fused tens of thousands of living brain cells with microscopic electronics to create a new kind of biological computing device.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.space.com/space-exploration/satellites/spacex-says-it-has-no-evidence-iran-used-starlink-to-attack-us-military-bases" target="_blank" rel="noopener noreferrer">SpaceX表示“没有证据”表明伊朗使用星链攻击美国军事基地</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Space.com</span><span class="dot">·</span><span>6 小时前</span></div>
+          <p class="summary">Iran has been using SpaceX&#x27;s Starlink satellites to support attacks against the U.S. military, a new report alleges. Elon Musk has vigorously denied this claim, while President Trump says it&#x27;s &quot;possible.&quot; Over the weekend, The Washington Post reported that, ac…</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/nba/news/trail-blazers-damian-lillard-jrue-holiday-western-conference-contender/" target="_blank" rel="noopener noreferrer">开拓者队如何利用达米安·利拉德和朱·霍勒迪成为西部赛区的黑马</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>5 小时前</span></div>
+          <p class="summary">Portland has turned into one of the NBA&#x27;s all-time recycle jobs</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.theguardian.com/sport/2026/nov/30/knicks-reportedly-skipping-white-house-visit-despite-owner-dolans-desire-to-accept-invite" target="_blank" rel="noopener noreferrer">据报道，尽管老板多兰希望接受邀请，但尼克斯队仍将缺席白宫访问。</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>The Guardian · Sport</span><span class="dot">·</span><span>6 小时前</span></div>
+          <p class="summary">No NBA champion has visited Trump’s White House Knicks owner is ally of US president The New York Knicks appear to be the latest NBA champions to skip a visit to Donald Trump’s White House.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/fred-vasseur-hits-back-at-ferrari-team-orders-questions-nothing-happened-today/10879345/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">弗雷德·瓦塞尔反驳法拉利车队指令问题：“今天什么事都没发生”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>14 小时前</span></div>
+          <p class="summary">Fred Vasseur had zero patience for another round of Ferrari drama interrogation on Sunday night. Even after Lewis Hamilton and Charles Leclerc crossed the Losail finish line sixth and seventh 0.483 seconds apart under late hold-position instructions to clinch…</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gcores.com/articles/222933" target="_blank" rel="noopener noreferrer">部分PS5玩家游玩《GTA6》持续崩溃，索尼酌情发放退款</a></h3>
+          <div class="meta"><span>机核</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">由于长期使用主机导致的磨损暗病和散热不佳，部分 PS5 玩家在安装《GTA6》补丁后仍频繁出现CE-108255-1崩溃报错。索尼目前已确认该问题并展开调查，不少玩家在客服无法提供有效排查方案后最终获得了全额退款。 需要注意的是，索尼一向拒绝下载后为玩家退款，本次的措施也属于相当破例。根据这些玩家的说法，目前的故障严重影响了正常游玩体验。游戏不仅会随机闪退回主机主界面，还会在过场动画或特定任务节点反复卡死，导致玩家无法继续推进剧情。 此外，游戏发售以来还出现了多起游戏主机彻底损坏的案例。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.esports.net/news/gaming/g2-and-fut-reach-pgl-major-singapore-stage-3-at-3-0-without-dropping-a-map/" target="_blank" rel="noopener noreferrer">G2 和 FUT 以 3-0 的战绩晋级 PGL 新加坡特级赛事第 3 阶段，且未输掉任何一张地图</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Esports.net</span><span class="dot">·</span><span>20 小时前</span></div>
+          <p class="summary">G2 and FUT Esports are the first teams through to Stage 3 of the PGL Major Singapore, each finishing Stage 2 at 3-0 without losing a map. FUT&#x27;s comeback against Astralis adds a new chapter to the cmtry saga, while G2&#x27;s sweep caps a sharp reversal of form.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.polygon.com/new-xbox-games-december-2026/" target="_blank" rel="noopener noreferrer">12月即将发布的5款Xbox游戏，值得列入您的心愿单</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Polygon</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">From classic platformers and rhythm games to genre-bending shooters, Xbox players have an eclectic array of choices this month</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 10:22（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>3 个源暂时不可用</summary><pre>ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>
