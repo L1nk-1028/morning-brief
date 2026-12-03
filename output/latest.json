@@ -1,12 +1,13 @@
 {
-  "generated_at": "2026-12-02T02:42:01.552472+00:00",
+  "generated_at": "2026-12-03T02:54:29.905443+00:00",
   "total_items": 1462,
-  "ok_sources": 48,
-  "failed_sources": 3,
+  "ok_sources": 47,
+  "failed_sources": 4,
   "errors": [
+    "ESPN · F1：返回内容不是 RSS/Atom（）",
     "ESPN · NBA：返回内容不是 RSS/Atom（）",
     "ESPN · Soccer：返回内容不是 RSS/Atom（）",
-    "ESPN · F1：返回内容不是 RSS/Atom（）"
+    "PlayStation Blog：请求超时"
   ],
   "llm_used": false,
   "llm_error": "",
