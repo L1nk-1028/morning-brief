@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年12月4日 · 星期五 · 早上好</p>
+    <p class="stats">约 9 分钟读完 · 48 个信息源 · 1490 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.france24.com/en/middle-east/20261203-houthi-rebels-strike-central-riyadh-for-first-time-in-years-long-war" target="_blank" rel="noopener noreferrer">胡塞武装在长达数年的战争中首次袭击利雅得中部地区</a>
+          <span class="top-source">France 24</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E8%A6%81%E9%97%BB%E8%A7%A3%E8%AF%B4/20261203-%E4%BF%84%E8%A2%AD%E5%87%BB%E6%B3%A2%E5%8F%8A%E5%A4%9A%E5%9B%BD%E9%A9%BB%E4%B9%8C%E6%9C%BA%E6%9E%84%EF%BC%8C%E6%B3%A2%E5%85%B0%E6%8F%90%E8%AE%AE%E5%8C%97%E7%BA%A6%E6%8B%A6%E6%88%AA%E4%BF%84%E5%AF%BC%E5%BC%B9%EF%BC%8C%E7%BE%8E%E8%AD%A6%E5%91%8A%E6%88%98%E4%BA%89%E5%A4%96%E6%BA%A2" target="_blank" rel="noopener noreferrer">德国成近期第六个驻乌外交机构遭袭国家，波兰提议北约拦截俄导弹，美警告战争外溢</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.ithome.com/1/036/725.htm" target="_blank" rel="noopener noreferrer">ChatGPT 调整外部链接打开方式引发乌龙，Statcounter AI 机器人市场流量统计出现大幅偏差</a>
+          <span class="top-source">IT之家</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.ft.com/content/e0407c02-32b8-4974-9b20-6172fe6587a3?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">黄仁勋因人工智能芯片走私和国家安全问题遭到参议员严厉批评</a>
+          <span class="top-source">Financial Times</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.chinanews.com.cn/cj/2026/12-04/10742515.shtml" target="_blank" rel="noopener noreferrer">AI破解“抗量子密码” 网络安全何以保障</a>
+          <span class="top-source">中新网 · 财经</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-04/10742407.shtml" target="_blank" rel="noopener noreferrer">AI“找”新材料，会取代科学家吗</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">更便宜安全的电池、更省电的数据中心、更耐用的电子产品……这些都与新材料研究息息相关，而AI正在极大提高这一领域的效率——近日，中国材料研究学会秘书长张增志在第四届世界材料大会新闻吹风会上说：“AI不仅筛选新材料的效率高，而且对各种材料的组合天马行空，人工智能将从根本上重构材料研发范式。”</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-04/10742464.shtml" target="_blank" rel="noopener noreferrer">时政微纪录丨让中朝传统友好“百尺竿头更进一步”</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>7 分钟前</span></div>
+          <p class="summary">应中共中央总书记、中华人民共和国主席习近平邀请，朝鲜劳动党总书记、朝鲜民主主义人民共和国国务委员长金正恩近日对中国进行国事访问。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gj/2026/12-04/10742532.shtml" target="_blank" rel="noopener noreferrer">黄仁勋身着西装出席美参院听证会：谈及英伟达、特朗普、妻子家人</a></h3>
+          <div class="meta"><span>中新网 · 国际</span><span class="dot">·</span><span>20 分钟前</span></div>
+          <p class="summary">中新网12月4日电 综合美媒报道，当地时间3日，美国芯片巨头英伟达公司首席执行官黄仁勋出席国会参议院银行委员会举行的公开听证会，就维护美国在人工智能领域的优势和遵守芯片出口管制等话题接受质询。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261203-%E9%BB%84%E4%BB%81%E5%8B%8B-%E8%8B%B1%E4%BC%9F%E8%BE%BE%E8%8A%AF%E7%89%87%E7%A1%AE%E5%AE%9E%E5%AD%98%E5%9C%A8%E8%A2%AB%E8%B5%B0%E7%A7%81%E5%87%BA%E5%A2%83%EF%BC%8C%E4%B8%8E%E9%BB%84%E4%B9%90%E5%A4%9A%E6%AC%A1%E5%8F%91%E7%94%9F%E6%80%A7%E5%85%B3%E7%B3%BB" target="_blank" rel="noopener noreferrer">黄仁勋：英伟达芯片确实存在被走私出境，与黄乐多次发生性关系</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">在周四英伟达首席执行官黄仁勋首次出席国会公开听证会时，以民主党参议员伊丽莎白·沃伦为首的美国国会议员，对黄仁勋进行了轮番质询。黄仁勋在参议院听证会上承认,英伟达公司的芯片确实存在被走私至海外的情况，但他并未明确提及中国。黄仁勋还告诉国会议员，他与黄乐发生过多次性关系。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261203-%E8%8B%B1%E4%BC%9F%E8%BE%BEa800%E6%8D%AE%E6%8A%A5%E8%A2%AB%E7%94%A8%E4%BA%8E%E8%AE%AD%E7%BB%83%E4%B8%80%E4%B8%AD%E5%9B%BD%E5%8D%AB%E6%98%9Fai%E6%A8%A1%E5%9E%8B-%E4%BC%8A%E6%9C%97%E7%94%A8%E8%AF%A5%E5%8D%AB%E6%98%9F%E7%9B%91%E8%A7%86%E7%BE%8E%E5%86%9B%E8%AE%BE%E6%96%BD" target="_blank" rel="noopener noreferrer">英伟达A800据报被用于训练一中国卫星AI模型 伊朗用该卫星监视美军设施</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>13 小时前</span></div>
+          <p class="summary">据美国消费者新闻与商业频道（CNBC）根据其审阅的文件报导称，英伟达的人工智能芯片曾被用于训练一颗由伊朗方面拥有的中国卫星的人工智能系统，该卫星曾目标中东的美军基地。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/036/752.htm" target="_blank" rel="noopener noreferrer">索尼开始销售官方翻新款 PS5 Slim 游戏机，比全新机型便宜约 100 美元</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>32 分钟前</span></div>
+          <p class="summary">IT之家 12 月 4 日消息，受《GTA6》销量刺激影响，索尼目前已在美国官网开放翻新款 PlayStation 5 Slim 游戏主机预订，提供数字版和光驱版两种配置，售价分别为 499 美元 （IT之家注：现汇率约合 3,330 元人民币） 和 549 美元 （现汇率约合 3,664 元人民币） ，相比全新机型均便宜 100 美元 （现汇率约合 667.4 元人民币） （。两款主机预计将于 12 月 18 日发货，有望赶在圣诞假期前送达。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/036/748.htm" target="_blank" rel="noopener noreferrer">JPR 报告 2026Q3 全球桌面独显出货量：AMD 蚕食英伟达份额，环比涨 0.65 个百分点</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>42 分钟前</span></div>
+          <p class="summary">IT之家 12 月 4 日消息，市场调查机构 Jon Peddie Research 于 11 月 30 日发布博文， 报道称 2026 年第三季度全球桌面独立显卡出货量为 1,120 万块，同比下降 6.6%、环比下降 9.9%。 该机构指出通常情况下，历年第 3 季度桌面独立显卡市场都会迎来增长，但 2026 却是个例外。其中主要原因是 AI 需求持续占用存储器和零部件供应，推高了显卡及整机价格，令不少游戏玩家和装机用户选择观望。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://sspai.com/post/119998" target="_blank" rel="noopener noreferrer">派早报：微信适配液态玻璃和 iPhone Duo 等</a></h3>
+          <div class="meta"><span>少数派</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">Apple 公布 2026 年度应用榜单，OpenAI 的近期动态等。 查看全文</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/cj/2026/12-04/10742515.shtml" target="_blank" rel="noopener noreferrer">AI破解“抗量子密码” 网络安全何以保障</a></h3>
+          <div class="meta"><span>中新网 · 财经</span><span class="dot">·</span><span>47 分钟前</span></div>
+          <p class="summary">近期，人工智能对密码安全的影响引发全球科技界广泛关注。一家美国人工智能公司公布了一组密码学研究论文，称团队通过一个尚未公开的模型发现了一个全新的算法，有可能破解部分“抗量子密码”。什么是“抗量子密码”，这一发现为何会引发“网络安全圈”的关注？</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/319cf763-44ce-4597-bfd6-518d73038f39?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">OpenAI和Anthropic的披露引发美国加密警告</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">Discoveries signalled that the technology would come under threat from AI sooner than anticipated</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nasa.gov/news-release/nasa-head-of-human-spaceflight-lori-glaze-to-retire-after-19-years/" target="_blank" rel="noopener noreferrer">NASA载人航天负责人Lori Glaze将在任职19年后退休</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>NASA</span><span class="dot">·</span><span>5 小时前</span></div>
+          <p class="summary">Dr. Lori Glaze, associate administrator for the Human Spaceflight Mission Directorate (HSMD) at NASA Headquarters in Washington, will retire, effective Thursday, Dec. 31. She has served the agency for more than 19 years.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/" target="_blank" rel="noopener noreferrer">NASA混合喷气式发动机项目的第一阶段取得成功</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>NASA</span><span class="dot">·</span><span>8 小时前</span></div>
+          <p class="summary">For years, NASA has worked with industry partners to enable a hybrid aircraft engine that runs more efficiently than modern best-in-class engines.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/nfl/news/mahomes-stafford-nfl-lebron-nba-miami-national-signing-day/" target="_blank" rel="noopener noreferrer">NFL第13周：马霍姆斯对阵斯塔福德；勒布朗三分手感火热；迈阿密在全国签约日大获全胜</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">Plus, the Pelicans agree to a late-night NBA trade with the Suns</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/charles-leclerc-keeps-his-ferrari-discussions-inside-after-lewis-hamilton-reveals-intra-team-plan/10880189/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">在刘易斯·汉密尔顿透露车队内部计划后，夏尔·勒克莱尔将与法拉利的讨论“留在了内部”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>11 小时前</span></div>
+          <p class="summary">Ferrari Formula 1 driver Charles Leclerc says he is &quot;happy&quot; for his own requests to Ferrari to stay private, after his team-mate Lewis Hamilton revealed he had handed the Maranello outfit a plan on how to handle intra-team battles.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bbc.co.uk/sport/formula1/articles/cmj4rl8k8g8wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">汉密尔顿表示，在与勒克莱尔同场竞技时，我可以做得更好。</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>BBC Sport</span><span class="dot">·</span><span>10 小时前</span></div>
+          <p class="summary">Lewis Hamilton says he &quot;can do better&quot; in terms of avoiding on-track conflict with Ferrari team-mate Charles Leclerc.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gcores.com/articles/223113" target="_blank" rel="noopener noreferrer">《三国群英传：武魂》（《三国群英传：格斗版》）Steam 第三次 DEMO 测试今日正式开启</a></h3>
+          <div class="meta"><span>机核</span><span class="dot">·</span><span>16 分钟前</span></div>
+          <p class="summary">宇峻奥汀旗下经典 IP 改编力作、采用 Unreal Engine 5 开发的跨平台（Windows / Steam / PlayStation / App Store / Google Play）3D对战格斗游戏《三国群英传：武魂》（原名：《三国群英传：格斗版》），今日正式开启第三次 Steam DEMO 免费试玩。即日起至 2026 年 12 月 10 日 12:00（UTC+8），全球玩家皆可透过 Steam 平台免费下载体验最新版本，并同步见证游戏更名后的全新游戏标志与系统更新。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/cul/2026/12-04/10742525.shtml" target="_blank" rel="noopener noreferrer">中国广电携网络视听平台上线“重温经典·强国向未来”公益展播专区</a></h3>
+          <div class="meta"><span>中新网 · 文化</span><span class="dot">·</span><span>30 分钟前</span></div>
+          <p class="summary">12月1日，由国家广播电视总局网络视听节目管理司指导，中国互联网发展基金会、中国网络视听节目服务协会支持，中国广播电视网络集团有限公司承办的“重温经典·强国向未来”公益展播活动正式启动。活动紧扣“十五五”规划开局起步目标任务，围绕经济建设、科技创新等重点方向，聚焦强国奋斗主题，以经典影像回望来路、启迪新程。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nintendolife.com/news/2026/12/mario-kart-world-has-been-updated-to-version-1-9-1-here-are-the-full-patch-notes" target="_blank" rel="noopener noreferrer">《马里奥赛车：世界巡回》已更新至1.9.1版本，以下是完整的补丁说明</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Nintendo Life</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">This small update is available now. Following a major game update for Mario Kart World in November, Nintendo has now rolled out Version 1.9.1 . This latest update isn&#x27;t quite as big ( or as exciting ) as the previous one, but it does include multiple fixes to…</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 10:44（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>3 个源暂时不可用</summary><pre>ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）
+ESPN · F1：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>
