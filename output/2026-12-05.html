@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年12月5日 · 星期六 · 早上好</p>
+    <p class="stats">约 10 分钟读完 · 48 个信息源 · 1464 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E4%BB%8A%E6%97%A5%E7%BB%8F%E6%B5%8E/20261204-%E5%B7%B4%E9%BB%8E%E7%AC%AC%E4%BA%8C%E5%B1%8A%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%B3%B0%E4%BC%9Aadopt-ai-%E6%AC%A7%E6%B4%B2%E5%AF%84%E5%B8%8C%E6%9C%9B%E5%B7%A5%E4%B8%9A%E8%A1%8C%E4%B8%9A%E8%83%BD%E8%BF%8E%E5%A4%B4%E8%B5%B6%E4%B8%8A" target="_blank" rel="noopener noreferrer">巴黎第二届人工智能峰会Adopt AI 欧洲寄希望工业行业能迎头赶上</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.aljazeera.com/economy/2026/12/4/trump-joins-tsmc-groundbreaking-for-arizona-chip-campus?traffic_source=rss" target="_blank" rel="noopener noreferrer">特朗普出席台积电亚利桑那州芯片园区奠基仪式</a>
+          <span class="top-source">Al Jazeera</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">在美联储利率决议公布前，11月份美国就业岗位意外减少6000个</a>
+          <span class="top-source">BBC World</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.gsmarena.com/amazons_next_ai_chip_is_set_to_use_samsung_and_sk_hynix_hbm_memory-news-75781.php" target="_blank" rel="noopener noreferrer">亚马逊的下一代AI芯片将采用三星和SK海力士的HBM内存</a>
+          <span class="top-source">GSMArena</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.bloomberg.com/news/articles/2026-12-04/trump-loses-bid-to-sell-seized-oil-tanker-in-sanctions-blow" target="_blank" rel="noopener noreferrer">特朗普在制裁打击中失去出售被扣押油轮的竞标</a>
+          <span class="top-source">Bloomberg · Markets</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-05/10743152.shtml" target="_blank" rel="noopener noreferrer">海军参加第十六届中国航展舰艇编队抵达珠海</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">原标题：新华社快讯：海军参加第十六届中国航展舰艇编队抵达珠海</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-04/10743111.shtml" target="_blank" rel="noopener noreferrer">开辟算力“光速立交桥” 东南大学发布微波段可编程电磁衍射神经网络</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>11 小时前</span></div>
+          <p class="summary">中新网南京12月4日电 (吴涵玉 徐珊珊)12月3日，由中国科学院院士、东南大学教授崔铁军指导，东南大学马骞、刘彻副研究员共同研发的微波段可编程电磁衍射神经网络正式发布。该技术突破传统数字计算瓶颈，以电磁衍射神经网络开辟“光速立交桥”式的高速低功耗全新计算路径，在算力领域未来应用前景广阔。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E7%BE%8E%E6%B4%B2/20261204-cbs%E8%B0%83%E6%9F%A5-%E8%8B%B1%E4%BC%9F%E8%BE%BE%E4%B8%9C%E5%8D%97%E4%BA%9A%E6%A0%B8%E5%BF%83%E4%BC%99%E4%BC%B4%E4%B8%8E%E4%B8%AD%E5%9B%BD%E5%AE%98%E6%96%B9%E5%8F%8A%E5%86%9B%E6%96%B9%E6%9C%89%E5%85%B3%E8%81%94" target="_blank" rel="noopener noreferrer">CBS调查：英伟达东南亚核心伙伴与中国官方及军方有关联</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>7 小时前</span></div>
+          <p class="summary">根据美国CBS新闻调查，美国人工智能芯片龙头英伟达（NVIDIA）在东南亚一家自称“核心战略合作伙伴”的企业，被发现与中国官方及军方存在多项联系，引发外界对先进AI芯片流向中国的关注。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261204-%E7%89%B9%E6%9C%97%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A7%AF%E7%94%B5%E4%BA%9A%E5%88%A9%E6%A1%91%E9%82%A3%E5%B7%9E%E5%B7%A5%E5%8E%82%E4%BA%94%E6%9C%9F%E5%8A%A8%E5%B7%A5%E4%BB%AA%E5%BC%8F%EF%BC%8C%E9%BB%84%E4%BB%81%E5%8B%8B%E6%9C%80%E7%BB%88%E6%88%96%E4%B8%8D%E4%BC%9A%E7%8E%B0%E8%BA%AB" target="_blank" rel="noopener noreferrer">特朗普出席台积电亚利桑那州工厂五期动工仪式，黄仁勋最终或不会现身</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">美国总统特朗普在黄仁勋国会作证后，于12月4日星期五前往亚利桑那州凤凰城，出席台积电亚利桑那州工厂的奠基仪式。 外界曾猜测特朗普和英伟达CEO黄仁勋或会在仪式上同台亮相，但黄仁勋最终可能不会出席活动。 特朗普还表示，台积电“大概也会在德州设厂”。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.theguardian.com/us-news/2026/dec/04/trump-jensen-huang-tech-ceos" target="_blank" rel="noopener noreferrer">在黄仁勋遭到参议院严厉质询的次日，特朗普为科技公司首席执行官撑腰</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>The Guardian · World</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">US president makes remarks on ‘greatest legends’ at groundbreaking ceremony for Arizona semiconductor plant Donald Trump on Friday praised tech CEOs as “visionaries” at a groundbreaking ceremony for a semiconductor factory in Arizona just one day after Nvidia’…</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/037/337.htm" target="_blank" rel="noopener noreferrer">告别 Pixel 独占：谷歌向小米 18 Pro 系列、OPPO Find X10 系列等手机开放“轻触分享”</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">IT之家 12 月 5 日消息，科技媒体 Android Central 昨日（12 月 4 日）发布博文，报道称在 12 月推送的 Android Drop 功能更新中，谷歌进一步推广“轻触分享”（Tap to Share）功能，告别 Pixel 手机独占，扩展到小米 17、小米 18 Pro 系列， OPPO Find X10 系列以及摩托罗拉 Signature 27 手机。 该媒体称这让安卓阵营离苹果隔空投送（AirDrop）式的跨品牌互传体验更近了一步 。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/037/334.htm" target="_blank" rel="noopener noreferrer">“出于热爱”：AMD 高管称 FSR 将覆盖更多新老显卡，让更多玩家用上最前沿图形技术</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">IT之家 12 月 5 日消息，在和“游戏大奖”（The Game Awards，简称 TGA）创始人兼主持人杰夫 · 基斯利（Geoff Keighley）的炉边谈话中，AMD 高管杰克 · 胡因 (Jack Huynh) 表示，公司仍在持续推进神经渲染技术研发，并承诺把 FSR 技术带到更多上一代和下一代产品上。 IT之家注：FSR 全称名为 FidelityFX Super Resolution，是 AMD 推出的图像超分增强技术。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.macrumors.com/2026/12/04/iphone-duo-app-list-part-3/" target="_blank" rel="noopener noreferrer">另外15款值得尝试的iPhone双人应用程序</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>MacRumors</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">Apple says more than 400,000 apps are now optimized for the iPhone Duo , and there are clever new experiences coming out regularly. We&#x27;re still waiting on many existing apps to add support, but in the meantime, there&#x27;s plenty new to try.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/a44619d4-8c3f-4443-8c36-592be4814df3?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Anthropic和OpenAI系统易受中国国家黑客攻击</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">Reviews found labs lack sufficient protection against sophisticated cyber attacks aiming to steal model weights and other sensitive research</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bloomberg.com/news/videos/2026-12-04/nvidia-slides-as-anthropic-surges-closing-bell-video" target="_blank" rel="noopener noreferrer">受申报问题影响，英伟达股价下跌8%，而Anthropic在纳斯达克100指数上市前股价飙升 | 收盘钟声</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Bloomberg · Markets</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">Comprehensive cross-platform coverage of the U.S. market close on Bloomberg Television, Bloomberg Radio, and YouTube with Scarlet Fu, Jess Menton, Carol Massar and Tim Stenovec. (Source: Bloomberg)</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/" target="_blank" rel="noopener noreferrer">火星日5091-5096：有能力的小相机</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>NASA</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">Written by Michelle Minitti, MAHLI Deputy Principal Investigator Earth planning date: Friday, Dec. 4, 2026 When Curiosity descended into Gale Crater more than 14 years ago, a small camera on the underbelly of the rover — the Mars Descent Imager (MARDI) — was t…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.space.com/entertainment/space-movies-shows/we-chat-to-fraggles-gobo-and-wembley-about-rockets-outer-space-and-spreading-holiday-cheer-in-apple-tvs-fraggle-rock-a-holiday-gift-video" target="_blank" rel="noopener noreferrer">我们与菲格利家族的戈博和温布利聊了聊火箭、“外太空”以及在Apple TV的《菲格利岩石：节日礼物》中传播节日欢乐的话题（视频）</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Space.com</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">&#x27;Tis the season to decorate Marjory the Trash Heap and enjoy a comforting mug of radish cocoa down in the icy grotto of Fraggle Rock in Apple TV&#x27;s &quot;Fraggle Rock: A Holiday Gift,&quot; which arrives on the streaming platform on Dec.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/bradley-lord-flags-mercedes-urgent-abu-dhabi-mystery-after-qatar-rout-half-a-second-off/10880478/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">在卡塔尔大获全胜后，布拉德利·洛德指出梅赛德斯阿布扎比站的谜团</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">Six days after dominating under the Losail floodlights, Mercedes ran straight into a wall at Yas Marina. In Friday evening’s second practice for the 2026 Abu Dhabi Grand Prix, Lando Norris set the benchmark at 1m25.178s for McLaren, edging Red Bull’s Max Verst…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/prediction/news/76ers-vs-hawks-odds-picks-nba-cup-predictions-time-use-polymarket-promo-code-cbssports-for-25-bonus/" target="_blank" rel="noopener noreferrer">76人对老鹰的赔率、投注建议、NBA 杯预测、比赛时间：使用 Polymarket 优惠码 CBSSPORTS，即可获得 25 美元奖金</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">See the latest odds, picks, and predictions for Atlanta Hawks vs. Philadelphia 76ers in Friday&#x27;s NBA Cup quarterfinals.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bbc.co.uk/sport/formula1/articles/cm3vgey1evpxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">诺里斯在阿布扎比练习赛中领先于维斯塔潘</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>BBC Sport</span><span class="dot">·</span><span>10 小时前</span></div>
+          <p class="summary">McLaren&#x27;s Lando Norris is fastest from Red Bull&#x27;s Max Verstappen in Friday practice at the Abu Dhabi Grand Prix.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.polygon.com/spider-man-beyond-the-spider-verse-teaser-poster-official-synopsis/" target="_blank" rel="noopener noreferrer">《蜘蛛侠：超越蜘蛛宇宙》正式发布新预告片和剧情细节</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Polygon</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">Sony reveals a new teaser, poster, and plot details on Spider-Man: Beyond the Spider-Verse, which brings back Miles Morales as Spidey and the Prowler.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://blog.playstation.com/2026/12/04/official-playstation-podcast-episode-554-hard-mode/" target="_blank" rel="noopener noreferrer">官方PlayStation播客第554期：困难模式</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>PlayStation Blog</span><span class="dot">·</span><span>8 小时前</span></div>
+          <p class="summary">Email us at PSPodcast@sony.com! Subscribe via Apple Podcasts, Spotify, or download here Hey, y’all! O’Dell and Kristen are back this week to break down their holiday gaming plans, tackle some of the year’s biggest games they missed, and explore how gaming diff…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gcores.com/articles/223166" target="_blank" rel="noopener noreferrer">《掘地求财：铲友齐上阵》12月4日发售，支持四人跨平台联机</a></h3>
+          <div class="meta"><span>机核</span><span class="dot">·</span><span>15 小时前</span></div>
+          <p class="summary">由 Mipumi Games 开发、rokaplay select 与松竹游戏（Shochiku Games）联合发行的多人合作挖掘冒险新作《掘地求财：铲友齐上阵》（A Game About Digging A Hole Together）将于2026年12月4日（CEST，北京时间约22:00）正式发售！ 本作将登陆 PC（Steam、Epic Games Store 和 Xbox on PC）、Nintendo Switch 2、PlayStation 5 及 Xbox Series X|S。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 09:52（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>3 个源暂时不可用</summary><pre>ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>
