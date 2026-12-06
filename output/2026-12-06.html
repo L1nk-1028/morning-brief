@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年12月6日 · 星期日 · 早上好</p>
+    <p class="stats">约 9 分钟读完 · 47 个信息源 · 1438 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.dw.com/zh/普京或缺席g20峰会-拉夫罗夫将赴佛州/a-80150264?maca=chi-rss-chi-all-1127-rdf" target="_blank" rel="noopener noreferrer">普京或缺席G20峰会 拉夫罗夫将赴佛州</a>
+          <span class="top-source">德国之声 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E7%BE%8E%E6%B4%B2/20261205-%E7%89%B9%E6%9C%97%E6%99%AE-%E4%B8%8D%E8%B5%B4%E7%BE%8E%E8%AE%BE%E5%8E%82%E4%BC%81%E4%B8%9A%E6%81%90%E9%9D%A2%E4%B8%B4300-%E7%9A%84%E5%85%B3%E7%A8%8E" target="_blank" rel="noopener noreferrer">特朗普：不赴美设厂企业恐面临300%的关税</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.chinanews.com.cn/gj/2026/12-05/10743403.shtml" target="_blank" rel="noopener noreferrer">特朗普谈对伊军事行动：选举受损是“小代价”，暗示不排除再次动武</a>
+          <span class="top-source">中新网 · 国际</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.ithome.com/1/037/567.htm" target="_blank" rel="noopener noreferrer">马斯克：特斯拉 AI4 芯片潜力还没榨干，AI5 先给 Optimus 人形机器人用</a>
+          <span class="top-source">IT之家</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.gsmarena.com/amazons_next_ai_chip_is_set_to_use_samsung_and_sk_hynix_hbm_memory-news-75781.php" target="_blank" rel="noopener noreferrer">亚马逊的下一代AI芯片将采用三星和SK海力士的HBM内存</a>
+          <span class="top-source">GSMArena</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-06/10743585.shtml" target="_blank" rel="noopener noreferrer">中国首台自研4500米级深海遥控潜水器“海马”号完成1000潜次作业任务</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>12 分钟前</span></div>
+          <p class="summary">中新网广州12月6日电 (李嘉茵)中国首台自主研发的4500米级深海遥控潜水器“海马”号已在南海圆满完成第1000潜次作业任务。“海马”号目前已谱系化发展至3台，核心部件国产化率达100%，作业能力提升至6000米级，可覆盖全球98%海域面积。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-05/10743489.shtml" target="_blank" rel="noopener noreferrer">学习新语｜坚定维护宪法权威和尊严</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>12 小时前</span></div>
+          <p class="summary">宪法是国家的根本法，是治国安邦的总章程。党的十八大以来，习近平总书记高度重视宪法在治国理政中的重要作用，强调“全面依法治国是国家治理的一场深刻革命，关系党执政兴国，关系人民幸福安康，关系党和国家长治久安”。今年12月4日是第十三个国家宪法日，一起重温总书记重要论述，弘扬宪法精神，维护宪法权威，做社会主义法治的忠实崇尚者、自觉遵守者、坚定捍卫者。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards" target="_blank" rel="noopener noreferrer">Anthropic和OpenAI表示，他们正在加快实施人工智能保障措施</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>The Guardian · World</span><span class="dot">·</span><span>6 小时前</span></div>
+          <p class="summary">The move comes after testing revealed weaknesses ⁠in the encoding that keeps data secure Anthropic and OpenAI said on Saturday they are speeding up implementation ⁠of safeguards on their commercially available and internal AI models to prevent them from ⁠being…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E7%A7%91%E6%8A%80%E4%B8%8E%E6%96%87%E5%8C%96/20261205-%E8%8B%B1%E4%BC%9F%E8%BE%BE%E9%87%8D%E6%9F%A5%E5%9C%A8%E5%8F%B0%E5%8F%97%E7%AE%A1%E5%88%B6%E4%BA%A7%E5%93%81%E9%83%A8%E5%88%86%E5%87%BA%E8%B4%A7%E6%98%AF%E5%90%A6%E7%AC%A6%E5%90%88%E7%BE%8E%E5%9B%BD%E6%B3%95%E8%A7%84" target="_blank" rel="noopener noreferrer">英伟达重查在台受管制产品部分出货是否符合美国法规</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>10 小时前</span></div>
+          <p class="summary">英伟达表示，正在重新评估其在台湾的部分产品出货是否符合美国法律规定。此前，该公司因其最先进的人工智能芯片在美方出口限制下仍流入中国，而面临日益严格的审查。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.aljazeera.com/video/newsfeed/2026/12/5/how-google-maps-is-failing-palestinians?traffic_source=rss" target="_blank" rel="noopener noreferrer">谷歌地图如何让巴勒斯坦人失望</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Al Jazeera</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">Al Jazeera&#x27;s Leila Warah explains how Google&#x27;s mapping system is helping normalise Israel&#x27;s occupation.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/037/580.htm" target="_blank" rel="noopener noreferrer">马斯克在线急租现成的英伟达 GB300 算力，专供 Grok 推理</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">IT之家 12 月 6 日消息，SpaceX 创始人埃隆 · 马斯克（Elon Musk）近日针对一则 AI 显卡硬件租金回落的报道作出回应。他表示，小规模算力块的租赁价格确实在下降，但规模庞大、高速互联的算力集群成本正大幅走高。与此同时，马斯克公开透露，他旗下这家航天企业正紧急寻找可即时租用的算力资源，用来承载 Grok 的推理任务，好把 Colossus 2 超级计算机里还没租出去的算力全部留给模型训练。 马斯克确认，他只想要已经上线运行的英伟达 GB300，不接受未来才会启用的设备。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/037/562.htm" target="_blank" rel="noopener noreferrer">Anthropic 和 OpenAI 联合声明：尚未发布的模型找到互联网加密算法漏洞，强烈支持加快转向后量子密码学</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">IT之家 12 月 6 日消息，Anthropic 和 OpenAI 两大 AI 公司于当地时间 12 月 5 日共同发布了一份声明，介绍了密码学领域的最新进展。 声明称，在最近几个月里，Anthropic 和 OpenAI 的研究人员在测试一些尚未发布的模型时， 分别发现一些用于保护互联网安全的加密算法中存在漏洞 。这些漏洞存在于底层数学算法中，而且这些漏洞一直都存在。不过，这些发现并不会影响 NIST（美国国家标准与技术研究院）提出的后量子计算标准， 也不会对公众造成直接的威胁 。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ifanr.com/1698991?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">刚刚，OpenAI和Anthropic罕见联手声明：AI发现互联网密码学底层弱点，暂不构成威胁</a></h3>
+          <div class="meta"><span>爱范儿</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">人类原本为量子计算时代准备的安全方案，如今也因为 AI 的到来，不得不提前启用。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/f98a5a08-f757-44ad-935b-27ea0b0a43ac?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">OpenAI和Anthropic加快加密系统改造计划</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>6 小时前</span></div>
+          <p class="summary">Switch to post-quantum cryptography by ‘first half of 2027’ comes after creators of ChatGPT and Claude warned of weaknesses in existing systems</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bloomberg.com/news/videos/2026-12-05/what-the-nvidia-saga-means-for-corporate-governance-video" target="_blank" rel="noopener noreferrer">前IBM首席执行官：英伟达应该“承受打击并继续前进”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Bloomberg · Markets</span><span class="dot">·</span><span>12 小时前</span></div>
+          <p class="summary">Former IBM CEO Sam Palmisano and Lise Buyer of Class V Group discuss what went wrong with Nvidia&#x27;s corporate governance, why the board should have had a succession plan, and what the fallout means for AI companies like Anthropic and OpenAI. (Source: Bloomberg)</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.sciencedaily.com/releases/2026/12/261202040559.htm" target="_blank" rel="noopener noreferrer">近1万名患者揭示了真正对膝关节炎疼痛有效的疗法</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>ScienceDaily</span><span class="dot">·</span><span>7 小时前</span></div>
+          <p class="summary">An analysis of 139 clinical trials involving nearly 10,000 people found that knee braces, hydrotherapy, and exercise were the most promising non-drug treatments for knee osteoarthritis.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.sciencedaily.com/releases/2026/12/261201005910.htm" target="_blank" rel="noopener noreferrer">科学家们终于破解了400年前沉船锁的秘密密码</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>ScienceDaily</span><span class="dot">·</span><span>8 小时前</span></div>
+          <p class="summary">Scientists have used advanced CT scanning technology to crack the secret four-letter code of a combination lock recovered from a shipwreck more than 400 years old.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/they-got-rid-of-the-old-guy-lewis-hamilton-lands-helmut-marko-dig-after-hadjars-maiden-f1-pole/10880753/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">“他们把那个老家伙弄走了”——在伊萨克·哈贾尔首次夺得F1杆位后，刘易斯·汉密尔顿挖苦了赫尔穆特·马科。</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>9 小时前</span></div>
+          <p class="summary">Ferrari driver Lewis Hamilton said he was delighted to see Isack Hadjar claim his maiden Formula 1 pole with Red Bull – but not without landing a dig at its former driver advisor Helmut Marko, saying there have been &quot;positive changes&quot; since &quot;they got rid of th…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bbc.co.uk/sport/formula1/articles/c6vg2jdj55q4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">哈贾尔在阿布扎比夺得杆位后，汉密尔顿“欣喜若狂”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>BBC Sport</span><span class="dot">·</span><span>7 小时前</span></div>
+          <p class="summary">Lewis Hamilton says he is &quot;ecstatic&quot; to see Isack Hadjar take his first pole position in F1 at the season-closing Abu Dhabi Grand Prix.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/nba/news/nba-cup-quarterfinals-winner-and-losers-76ers-hawks/" target="_blank" rel="noopener noreferrer">NBA 杯胜者与败者：文班亚马与弗拉格的对决不负众望；76 人队的关键时刻全胜纪录终结</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>11 小时前</span></div>
+          <p class="summary">San Antonio and Atlanta advanced to the Cup semifinals with wins on Friday</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/cul/2026/12-06/10743576.shtml" target="_blank" rel="noopener noreferrer">AI时代，国潮如何“向新”而行</a></h3>
+          <div class="meta"><span>中新网 · 文化</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">一名每天在实验室里与化学试剂打交道的理工科学生，只花了4天时间，用“大白话”跟AI(人工智能)“聊”出了一款国风游戏——《清明上河图：我在汴京摆地摊》。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gcores.com/radios/222861" target="_blank" rel="noopener noreferrer">大结果，核周报 12.5</a></h3>
+          <div class="meta"><span>机核</span><span class="dot">·</span><span>10 小时前</span></div>
+          <p class="summary">本期时间轴制作：西楼 本期要闻：库洛新作《不完全燃烧》正式公布；《烽火十四》全新实机演示公开；EA公布《漫威钢铁侠》首个正式预告；《GTA6》原声专辑登顶 Billboard ；Valve 首次取消2027年2月Steam 新品节；微软接近把 Arkane Lyon 卖给「非育碧」的神秘买家；《战锤40K：战争黎明4》与《雷曼：传奇再叙》首批媒体评分出炉等。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.polygon.com/fortnite-infinite-gameplay-changes-victory-royale/" target="_blank" rel="noopener noreferrer">《堡垒之夜：无限》正式上线，改写“胜利皇家”的规则</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Polygon</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">Fortnite Infinite will be significantly shaking things up for players, including major gameplay elements like the Victory Royale.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 09:39（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>4 个源暂时不可用</summary><pre>NASA：HTTP 429
+ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>

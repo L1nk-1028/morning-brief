@@ -1,11 +1,12 @@
 {
-  "generated_at": "2026-12-05T01:52:31.109252+00:00",
-  "total_items": 1464,
-  "ok_sources": 48,
-  "failed_sources": 3,
+  "generated_at": "2026-12-06T01:39:56.066112+00:00",
+  "total_items": 1438,
+  "ok_sources": 47,
+  "failed_sources": 4,
   "errors": [
-    "ESPN · F1：返回内容不是 RSS/Atom（）",
+    "NASA：HTTP 429",
     "ESPN · NBA：返回内容不是 RSS/Atom（）",
+    "ESPN · F1：返回内容不是 RSS/Atom（）",
     "ESPN · Soccer：返回内容不是 RSS/Atom（）"
   ],
   "llm_used": false,
