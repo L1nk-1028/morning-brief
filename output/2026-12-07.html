@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年12月7日 · 星期一 · 早上好</p>
+    <p class="stats">约 9 分钟读完 · 48 个信息源 · 1470 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.france24.com/en/israeli-military-kills-chief-of-hamas-armed-wing-in-gaza-strike" target="_blank" rel="noopener noreferrer">以色列军方在加沙空袭中击毙哈马斯武装派系首领</a>
+          <span class="top-source">France 24</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E7%BB%8F%E8%B4%B8/20261206-%E7%BE%8E%E5%9B%BD%E9%80%9A%E8%83%80%E5%8E%8B%E5%8A%9B%E6%8C%81%E7%BB%AD%EF%BC%8C%E7%BE%8E%E8%81%94%E5%82%A8%E6%88%96%E4%BA%8E%E4%B8%8B%E5%91%A8%E5%86%8D%E6%AC%A1%E5%8A%A0%E6%81%AF" target="_blank" rel="noopener noreferrer">美国通胀压力持续，美联储或于下周再次加息</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.dw.com/zh/普京或缺席g20峰会-拉夫罗夫将赴佛州/a-80150264?maca=chi-rss-chi-all-1127-rdf" target="_blank" rel="noopener noreferrer">普京或缺席G20峰会 拉夫罗夫将赴佛州</a>
+          <span class="top-source">德国之声 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.ithome.com/1/037/807.htm" target="_blank" rel="noopener noreferrer">SpaceX 总裁格温妮：AI 数据中心建设急需焊工电工，技工收入常超刚毕业工程师</a>
+          <span class="top-source">IT之家</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.bloomberg.com/news/videos/2026-12-07/oxford-economics-loo-sees-quarter-point-fed-rate-hike-video" target="_blank" rel="noopener noreferrer">牛津经济研究院的Loo预计美联储将加息25个基点</a>
+          <span class="top-source">Bloomberg · Markets</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-07/10743964.shtml" target="_blank" rel="noopener noreferrer">时习之丨弘扬奉献、友爱、互助、进步的志愿精神</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">志愿服务是社会文明进步的重要标志。习近平总书记高度重视志愿服务工作，多次通过考察、座谈、回信等方式，寄语志愿者们，强调要在全社会广泛弘扬奉献、友爱、互助、进步的志愿精神。国际志愿者日来临之际，一起重温总书记对志愿者们的暖心鼓励！</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-07/10743963.shtml" target="_blank" rel="noopener noreferrer">理政纪丨人民文艺为人民</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">2014年，习近平总书记在文艺工作座谈会上提出“坚持以人民为中心的创作导向”，并强调“文艺工作者要想有成就，就必须自觉与人民同呼吸、共命运、心连心，欢乐着人民的欢乐，忧患着人民的忧患，做人民的孺子牛。”</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.france24.com/en/technology/20261207-us-government-oversight-ai-cryptography-altman" target="_blank" rel="noopener noreferrer">奥特曼表示，美国政府希望对人工智能加密工作进行监管</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>France 24</span><span class="dot">·</span><span>4 分钟前</span></div>
+          <p class="summary">OpenAI CEO Sam Altman said the US government wants to oversee leading artificial intelligence companies’ work on cryptography, including how algorithms are verified and who gets access to them.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bbc.com/zhongwen/articles/cqr7g3dxy3kyo/trad?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">黃仁勳遭參議院嚴厲質詢 美國科技巨頭的考驗或才剛開始</a></h3>
+          <div class="meta"><span>BBC 中文</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">從靠攏特朗普到面對民主黨即將掌控國會的政治新局，美國科技巨頭正重新審視自身策略，準備應對可能接踵而來的國會質詢與調查。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E6%94%BF%E6%B2%BB/20261206-%E7%BE%8E%E5%8F%B8%E6%B3%95%E9%83%A8%E9%95%BF-%E6%B2%A1%E6%9C%89%E8%AF%81%E6%8D%AE%E8%A1%A8%E6%98%8E%E8%8B%B1%E4%BC%9F%E8%BE%BE%E6%AD%A3%E8%BF%9D%E5%8F%8D%E7%BE%8E%E5%9B%BD%E5%88%91%E4%BA%8B%E6%B3%95%E5%BE%8B" target="_blank" rel="noopener noreferrer">美司法部长称没有证据表明英伟达正违反美国刑事法律</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>6 小时前</span></div>
+          <p class="summary">美国司法部长布兰奇（Todd Blanche）周日在接受全国广播公司（NBC）节目采访时表示，英伟达首席执行官黄仁勋及其公司并未违反任何法律。不过，他也说，“而如果情况明天发生变化——就像在任何其他案件中一样——那么我们会有新的看法，并会据此采取相应行动”。布兰奇指出，美国司法部正针对英伟达的产品买方如何将受限产品转入中国这一问题，展开“多项调查”。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/037/798.htm" target="_blank" rel="noopener noreferrer">消息称美国国家安全局拟对 AI 密码学研究实施大范围限制，谷歌、OpenAI 及 Anthropic 已暂停相关研究</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">IT之家 12 月 7 日消息，据路透社当地时间 12 月 6 日报道，两名知情人士透露，由于越来越担心人工智能能够找出支撑数字经济的加密算法漏洞，美国国家安全局（NSA）正考虑对 AI 企业开展的密码学研究推出大范围限制措施。 知情人士表示，潜在新规包括： 要求 AI 行业人员开展敏感密码学工作时必须持有美国政府核发的安全许可，同时采取措施限制商用 AI 用户搜寻加密算法漏洞的能力 。 知情人士称，配套方案里还计划要求：所有依托 AI 取得的重大密码破解相关发现，必须先交由该情报机构审阅。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/037/802.htm" target="_blank" rel="noopener noreferrer">乐高 PlayStation 积木套装第三方改装套件 BrickStation 亮相，内置开发板可运行索尼 PS1 游戏</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">IT之家 12 月 7 日消息，制造商 Substance Labs 宣布了一款名为 BrickStation 的改装套件，该套件内置一块小型开发板，可替换乐高 PlayStation 积木套装中的一个侧边收纳托盘，将相应积木套装变成一台能够运行 PS1 游戏的游戏主机。 价格方面，BrickStation Gamer 套件在 Kickstarter 平台起售价为 149 欧元 （IT之家注：现汇率约合 1,077 元人民币） ，Collector 套件售价为 189 欧元 （现汇率约合 1,366 元人民币） （…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ifanr.com/1699040?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">早报｜曝苹果拟推AI版App Store/SK海力士24GB手机内存明年或停产/法拉第未来收到退市认定</a></h3>
+          <div class="meta"><span>爱范儿</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">· 曝美国考虑限制 AI 加密研究 · Google Antigravity 周活达 500 万 · 天问二号首次取得小行星样品 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/cj/2026/12-07/10743968.shtml" target="_blank" rel="noopener noreferrer">当买算力和充话费一样简单，普通人该不该“囤Token”？</a></h3>
+          <div class="meta"><span>中新网 · 财经</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">“太方便了！可以在不同模型之间比价，最终只花了19.5元就能让AI帮我完成复杂的法律研究、文章打磨任务。”12月4日，在北京工作的律师文女士在某电商平台购买了一款Token(词元)套餐。她告诉记者，这是她第一次在电商平台充值Token，感受到买算力像充话费一样简单。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bloomberg.com/news/articles/2026-12-07/taiwan-stocks-tumble-5-as-nvidia-reviews-chip-shipments" target="_blank" rel="noopener noreferrer">英伟达审查芯片出货情况，台湾股市暴跌5%</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Bloomberg · Markets</span><span class="dot">·</span><span>13 分钟前</span></div>
+          <p class="summary">The Taiex Index tumbled Monday after Nvidia Corp. said it is reevaluating some product shipments in Taiwan for compliance with the US law.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.space.com/astronomy/black-holes/do-black-holes-destroy-information" target="_blank" rel="noopener noreferrer">黑洞会破坏信息吗？</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Space.com</span><span class="dot">·</span><span>14 小时前</span></div>
+          <p class="summary">When information falls into a black hole, is it gone forever or can it leak back out very gradually? Quantum theory would suggest that the information has to be preserved somehow, but so far no one knows how.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.sciencedaily.com/releases/2026/11/261130075014.htm" target="_blank" rel="noopener noreferrer">五分之一的癌症可能具有相同的隐性弱点</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>ScienceDaily</span><span class="dot">·</span><span>13 小时前</span></div>
+          <p class="summary">Researchers have uncovered a previously hidden mechanism behind genetic mutations found in roughly one in five human cancers. These mutations allow a protein to reorganize the physical structure of DNA, altering gene activity in ways that accelerate cancer cel…</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/mclaren-considering-right-of-review-request-after-disappointing-lando-norris-penalty/10881133/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">在兰多·诺里斯受到“令人失望”的处罚后，迈凯伦正在考虑提出复审请求的权利</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>5 小时前</span></div>
+          <p class="summary">Despite Max Verstappen’s impressive victory in Abu Dhabi, McLaren appeared to have done just enough to secure third place in the Formula 1 constructors’ championship.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.theguardian.com/sport/2026/dec/06/max-verstappen-wins-abu-dhabi-f1-grand-prix-oscar-piastri-kimi-antonelli" target="_blank" rel="noopener noreferrer">马克斯·维斯塔潘奋力逆袭，在F1赛季的最后一站阿布扎比大奖赛中赢得激动人心的胜利</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>The Guardian · Sport</span><span class="dot">·</span><span>6 小时前</span></div>
+          <p class="summary">Dutchman dedicates victory to recently deceased uncle Norris penalty hands Red Bull third in constructors’ race Max Verstappen once more delivered a definitive demonstration of why the four-time champion can never be written off and with it a reminder that he…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bbc.co.uk/sport/formula1/articles/cm0qj9d40377o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">维斯塔潘以一场精彩的驾驭表现大放异彩，情绪激动不已。</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>BBC Sport</span><span class="dot">·</span><span>6 小时前</span></div>
+          <p class="summary">This was Kimi Antonelli&#x27;s year in F1 but it ended with Max Verstappen reminding everyone of his status as the pre-eminent driver of his generation.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gcores.com/articles/223207" target="_blank" rel="noopener noreferrer">《仙剑奇侠传四：重制》公布PC配置要求，需130G可用空间</a></h3>
+          <div class="meta"><span>机核</span><span class="dot">·</span><span>20 分钟前</span></div>
+          <p class="summary">《仙剑奇侠传四：重制》现已公布 PC 版配置要求。官方表示，本作需要130GB空间，最低需 RTX 2060 Super 方可游玩，详情如下： 最低配置 操作系统：Windows 10 64-bit 处理器：Intel Core i5-8400 / AMD Ryzen 5 1600 内存：12 GB RAM 显卡：NVIDIA RTX 2060 Super / AMD Radeon RX 5700 DirectX：版本12 存储空间：130 GB可用空间 声卡：兼容Windows的音频设备 推荐配置 操作系统：Wi…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.polygon.com/greatest-video-game-twist-endings/" target="_blank" rel="noopener noreferrer">电子游戏史上10大最难忘的剧情反转结局</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Polygon</span><span class="dot">·</span><span>4 分钟前</span></div>
+          <p class="summary">The most unforgettable twist endings in video game history have stuck with us for years. Here are the best twist endings in gaming.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.animenewsnetwork.com/news/2026-12-06/one-piece-spinoff-mini-anime-chopper-gets-2nd-season/.244517" target="_blank" rel="noopener noreferrer">《海贼王》衍生迷你动画《乔巴曼》将推出第二季</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Anime News Network</span><span class="dot">·</span><span>19 小时前</span></div>
+          <p class="summary">1st season debuted on January 5</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 09:45（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>3 个源暂时不可用</summary><pre>ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>
