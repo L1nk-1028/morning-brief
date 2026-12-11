@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年12月11日 · 星期五 · 早上好</p>
+    <p class="stats">约 9 分钟读完 · 48 个信息源 · 1474 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E6%94%BF%E6%B2%BB/20261210-g20%E7%89%B9%E4%B9%A0%E4%BC%9A%E6%99%A4%E5%89%8D%E5%A4%95%EF%BC%8C%E7%89%B9%E6%9C%97%E6%99%AE%E7%A7%B0%E7%BE%8E%E4%B8%AD%E8%B4%B8%E6%98%93%E4%BC%91%E6%88%98-%E5%B0%86%E8%8E%B7%E5%BB%B6%E9%95%BF" target="_blank" rel="noopener noreferrer">G20特习会晤前夕，特朗普称美中贸易休战“将获延长”</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/" target="_blank" rel="noopener noreferrer">NASA的太空站研究推动了未来月球和火星基础设施的发展</a>
+          <span class="top-source">NASA</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.theguardian.com/us-news/live/2026/dec/10/nvidia-jensen-huang-intelligence-committee-hearing-senate-mega-bill-trump-fbi-latest-news-updates" target="_blank" rel="noopener noreferrer">众议院通过《战争权力法案》，要求特朗普将美军撤出伊朗冲突——美国政治直播</a>
+          <span class="top-source">The Guardian · World</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">加迪·艾森科特赢得信任投票后，内塔尼亚胡被罢免以色列总理职务</a>
+          <span class="top-source">BBC World</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.ft.com/content/aa6cae06-63a0-41bf-80c7-0b677ab731a3?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">美联储释放进一步加息信号后，股市下跌，美元飙升</a>
+          <span class="top-source">Financial Times</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-10/10746481.shtml" target="_blank" rel="noopener noreferrer">联播+｜中国“智”造新局</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>11 小时前</span></div>
+          <p class="summary">2月9日，“十五五”开局之年首次地方考察，习近平总书记来到北京亦庄国家信创园，察看人工智能、机器人等创新成果展示。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-11/10746648.shtml" target="_blank" rel="noopener noreferrer">我国新增4个联合国旅游组织“最佳旅游乡村”</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>58 分钟前</span></div>
+          <p class="summary">新华社布宜诺斯艾利斯12月10日电(记者王钟毅 徐壮)当地时间12月10日，联合国旅游组织在阿根廷布宜诺斯艾利斯举行“最佳旅游乡村”颁奖仪式，公布了2026年“最佳旅游乡村”名单。我国申报的浙江径山村、安徽西溪南村、海南博后村、云南芒景村等4个乡村入选。至此，我国“最佳旅游乡村”总数达到23个。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261210-%E6%B0%91%E8%B0%83-%E8%BF%91%E5%8D%8A%E7%BE%8E%E5%9B%BD%E6%B0%91%E4%BC%97%E8%AE%A4%E4%B8%BA%E9%BB%84%E4%BB%81%E5%8B%8B%E4%B8%8D%E5%BA%94%E9%87%8D%E6%8E%8C%E8%8B%B1%E4%BC%9F%E8%BE%BE" target="_blank" rel="noopener noreferrer">民调：近半美国民众认为黄仁勋不应重掌英伟达</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">美国人工智能芯片巨头英伟达（Nvidia）执行长黄仁勋近期因涉及与一名涉嫌中国间谍有关的关系而受到外界关注。一项最新民意调查显示，近半数美国民众认为，黄仁勋不应在短暂离开公司领导职务后重新掌舵，认为他回任决定正确的受访者则不足三成。此外，过半受访者表示，即使影响美国经济，也应优先维护国家安全。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E7%BE%8E%E6%B4%B2/20261210-%E9%BB%84%E4%BB%81%E5%8B%8B%E4%B8%89%E8%B5%B4%E5%9B%BD%E4%BC%9A%E6%8E%A5%E5%8F%97%E8%B4%A8%E8%AF%A2-%E6%89%BF%E8%AF%BA%E5%8A%A0%E5%BC%BA%E8%8B%B1%E4%BC%9F%E8%BE%BE%E8%8A%AF%E7%89%87%E6%B5%81%E5%90%91%E7%AE%A1%E6%8E%A7" target="_blank" rel="noopener noreferrer">黄仁勋三赴国会接受质询 承诺加强英伟达芯片流向管控</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">英伟达首席执行官黄仁勋周四（12月10日）宣布，公司将加强对其产品使用情况的监管，包括到客户现场核查芯片去向。美国国会周四再次就黄仁勋与一名疑似中国间谍的私情，以及英伟达先进芯片被转运至中国一事举行听证会。一些议员认为，这起丑闻可能演变成一场牵涉美国政府的政治风波，甚至波及一直公开力挺黄仁勋的特朗普。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.aljazeera.com/video/newsfeed/2026/12/11/us-lawmakers-blast-nvidia-ceo-after-classified-hearing?traffic_source=rss" target="_blank" rel="noopener noreferrer">美国议员在秘密听证会后炮轰英伟达首席执行官</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Al Jazeera</span><span class="dot">·</span><span>15 分钟前</span></div>
+          <p class="summary">US lawmakers react after grilling Nvidia CEO Jensen Huang in a nearly three-hour, closed-door hearing.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ifanr.com/1700325?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">早报｜明年全球手机出货或跌破10亿部/苹果靠MacBook Neo登顶美国PC榜/GTA6获IGN年度游戏</a></h3>
+          <div class="meta"><span>爱范儿</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">· 三家音乐出版商重提侵权指控，称 Anthropic CEO 参与下载盗版书 · 小米 18 标准版发布，双 2 亿影像下放，电池比 Pro 更大 · Kimi 被曝将推出首款 Flash 模型，可在国产芯片上推理 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/040/256.htm" target="_blank" rel="noopener noreferrer">卡普空经典 IP 新作《丧尸围城：Wreckoning》TGA 2026 正式公布，2028 年发售</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>33 分钟前</span></div>
+          <p class="summary">IT之家 12 月 11 日消息，在目前正在进行的 TGA 2026 中，卡普空《丧尸围城：Wreckoning》正式公布，本作将于 2028 年登陆 PC、PS5、XBOX Series X｜S、Switch 2 平台。 据卡普空介绍，系列初代经典主角 弗兰克 · 韦斯特（Frank West） 将正式回归并担任本作主角 。 游戏背景设定在一家名为 Gold Standard 的大型电影制片厂内。官方还预热本作即将上架 Steam 平台，届时玩家可以将其加入愿望单。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/040/258.htm" target="_blank" rel="noopener noreferrer">《街头霸王 6》游戏蒂法确认参战，2027 年 1 月上线</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>31 分钟前</span></div>
+          <p class="summary">IT之家 12 月 11 日消息，今天（12 月 11 日）召开的 2026 年度 TGA 游戏颁奖典礼上， 卡普空公布了《街头霸王 6》蒂法（Tifa）的参战新预告。 IT之家附上相关图片如下： 《街头霸王 6》由卡普空开发并发行，采用 RE ENGINE 引擎打造，2023 年 6 月 2 日首发。游戏登陆 PC、PS4、PS5、XBOX Series X|S 平台，Switch 版已于 2025 年 6 月 5 日推出。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/3451a8b8-6dba-465f-be51-9821749da0f6?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">议员表示，黄仁勋的丑闻是一场“反情报灾难”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>30 分钟前</span></div>
+          <p class="summary">Top Democrat on the House intelligence committee joined criticism of Nvidia chief after hearings</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/a7889d28-94bf-4cbd-a622-0c0516730ba8?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">欧洲寻求阻止美国对人工智能硬件的全球性管制</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">Legislation proposed in Washington could stop the Netherlands’ ASML selling its chipmaking machines to China</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://science.nasa.gov/get-involved/citizen-science/1000-nasa-volunteers-have-co-authored-scientific-papers/" target="_blank" rel="noopener noreferrer">超过1000名NASA志愿者共同撰写了科学论文</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>NASA</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">After a recent count, NASA is proud to report that more than 1000 people who have volunteered for NASA science projects have co-authored peer-reviewed research papers with scientists on those project teams.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.space.com/space-exploration/launches-spacecraft/10-000-starship-launches-per-year-audacious-cadence-wont-affect-air-travel-spacex-says" target="_blank" rel="noopener noreferrer">每年10,000次星舰发射？SpaceX表示，如此大胆的发射频率不会影响航空旅行</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Space.com</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">Air travelers shouldn&#x27;t worry about the coming launch boom, according to SpaceX. Elon Musk has said that the company wants to be flying its fully reusable Starship megarocket, the biggest and most powerful launcher ever built, at least 30 times per day by 2030…</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/nba/news/paul-george-brad-stevens-celtics-spurs-nba-cup/" target="_blank" rel="noopener noreferrer">保罗·乔治解释了为什么凯尔特人队为布拉德·史蒂文斯赢得NBA杯会是“特别”的。</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>36 分钟前</span></div>
+          <p class="summary">The Celtics will take on the Spurs on Friday in a building that holds major significance for Stevens</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/jolyon-palmer-backs-max-verstappen-as-2027-f1-title-favourite-if-red-bull-gives-him-half-a-chance/10881519/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">如果红牛车队给他“一点机会”，马克斯·维斯塔潘被看好将成为2027年F1总冠军的热门人选</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>9 小时前</span></div>
+          <p class="summary">Kimi Antonelli leaves 2026 with Formula 1’s drivers’ championship trophy and a 101-point winning margin, yet some are already looking at the runner-up as the man to beat next year.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/ty/2026/12-11/10746687.shtml" target="_blank" rel="noopener noreferrer">全球顶级飞手广州角逐2026年世界无人机竞速锦标赛</a></h3>
+          <div class="meta"><span>中新网 · 体育</span><span class="dot">·</span><span>7 分钟前</span></div>
+          <p class="summary">中新网广州12月11日电 (记者 王坚 张璐)全球顶级飞手10日齐聚广州天河区，共赴“空中F1”的竞速大赛。当日，2026年FAI世界无人机竞速锦标赛开幕式在广州举行。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gcores.com/articles/223373" target="_blank" rel="noopener noreferrer">《元素命运》现已正式发售</a></h3>
+          <div class="meta"><span>机核</span><span class="dot">·</span><span>56 分钟前</span></div>
+          <p class="summary">Shroomoon 与 Deck13 Spotlight 隆重宣布，这款体量宏大的 2D 奇幻 RPG《元素命运》现已登陆 PC（Steam、GOG）、PS4、PS5、Xbox One 以及 Xbox Series X|S；任天堂 Switch 版将于 2026 年 12 月 15 日上线。是时候踏上旅途，与一众勇敢的女主人公一同穿越索利塔斯大陆，对抗潜伏于暗处的黑暗势力。 &lt;内嵌内容，请前往机核查看&gt; 属于索利塔斯的冒险，今日启程！ 故事始于一座看似安宁的小村庄，而你的旅途，将带你去往远不止故乡的远方。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nintendolife.com/news/2026/12/video-final-fantasy-vii-relevation-unveils-new-battle-for-the-planet-trailer" target="_blank" rel="noopener noreferrer">视频：《最终幻想 VII 重制版》发布全新“为星球而战”预告片</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Nintendo Life</span><span class="dot">·</span><span>31 分钟前</span></div>
+          <p class="summary">&quot;We&#x27;re standing at the finish line&quot;. At The Game Awards, Square Enix dropped a new trailer for Final Fantasy VII Revelation . It&#x27;s coming to the Switch 2 and other platforms on 8th April 2027 and is the third chapter in the Remake trilogy.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gamespot.com/articles/gta-6-star-takes-shot-at-ai-during-game-awards-acceptance-speech/" target="_blank" rel="noopener noreferrer">《GTA 6》明星在游戏奖项获奖感言中炮轰人工智能</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>GameSpot</span><span class="dot">·</span><span>26 分钟前</span></div>
+          <p class="summary">The Game Awards are fully underway in a night that promises plenty of shocks, surprise reveals, and close-up shots of Hideo Kojima. One winner that will be of no surprise to anyone, however, is Manni L.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 10:06（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>3 个源暂时不可用</summary><pre>ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>
