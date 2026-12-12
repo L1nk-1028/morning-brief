@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年12月12日 · 星期六 · 早上好</p>
+    <p class="stats">约 9 分钟读完 · 48 个信息源 · 1469 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E8%A6%81%E9%97%BB%E5%88%86%E6%9E%90/20261211-%E8%BF%88%E9%98%BF%E5%AF%86g20%E5%B3%B0%E4%BC%9A-%E4%B9%A0%E7%89%B9%E4%BB%8A%E5%B9%B4%E5%B0%86%E7%AC%AC4%E6%AC%A1%E4%BC%9A%E6%99%A4%EF%BC%8C%E4%B8%AD%E7%BE%8E%E8%B4%B8%E6%98%93%E4%BC%91%E6%88%98%E8%83%BD%E5%90%A6%E5%BB%B6%E9%95%BF-%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%B0%86%E6%9B%BF%E9%87%91%E6%AD%A3%E6%81%A9%E4%BC%A0%E4%BF%A1%E6%81%AF" target="_blank" rel="noopener noreferrer">迈阿密G20峰会：习特今年将第4次会晤，中美贸易休战能否延长？习近平将替金正恩传信息？</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.dw.com/zh/习近平将再会特朗普-本届g20有哪些看点？/a-80200789?maca=chi-rss-chi-all-1127-rdf" target="_blank" rel="noopener noreferrer">习近平将再会特朗普 本届G20有哪些看点？</a>
+          <span class="top-source">德国之声 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.chinanews.com.cn/gj/2026/12-12/10747282.shtml" target="_blank" rel="noopener noreferrer">冯德莱恩：欧盟各国代表同意对俄第22轮制裁方案</a>
+          <span class="top-source">中新网 · 国际</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.ft.com/content/eb7bea37-42cb-4fb6-8fc5-2e4dd6c1112c?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">美国官员对内塔尼亚胡下台后的以色列持乐观态度</a>
+          <span class="top-source">Financial Times</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.androidauthority.com/xiaomi-qualcomm-dedicated-ai-chip-3745813/" target="_blank" rel="noopener noreferrer">高通的专用人工智能芯片可能会在面向全球市场的小米手机中首次亮相</a>
+          <span class="top-source">Android Authority</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-12/10747308.shtml" target="_blank" rel="noopener noreferrer">全国基本实现生育保险政策范围内住院分娩“无自付”</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>25 分钟前</span></div>
+          <p class="summary">新华社北京12月12日电(记者彭韵佳)记者12月12日从2026年全国医疗保障工作会议上获悉，国家医保局稳步提升住院分娩医疗费用保障水平，全国基本实现生育保险政策范围内住院分娩“无自付”，有力减轻参保群众生育分娩费用负担。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-12/10747313.shtml" target="_blank" rel="noopener noreferrer">未来5年逐步实现集采药“定额报销”</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>15 分钟前</span></div>
+          <p class="summary">新华社北京12月12日电(记者彭韵佳)记者12月12日从2026年全国医疗保障工作会议上获悉，国家医保局将大力推进集采药品医保支付标准落地，用5年左右时间实现目录内集采药品医保支付标准实施到位。也就是说，未来集采药将按照集采中选价“定额报销”，超出部分由个人自付。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E8%A6%81%E9%97%BB%E5%88%86%E6%9E%90/20261211-%E8%BF%88%E9%98%BF%E5%AF%86g20%E5%B3%B0%E4%BC%9A-%E4%B9%A0%E7%89%B9%E4%BB%8A%E5%B9%B4%E5%B0%86%E7%AC%AC4%E6%AC%A1%E4%BC%9A%E6%99%A4%EF%BC%8C%E4%B8%AD%E7%BE%8E%E8%B4%B8%E6%98%93%E4%BC%91%E6%88%98%E8%83%BD%E5%90%A6%E5%BB%B6%E9%95%BF-%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%B0%86%E6%9B%BF%E9%87%91%E6%AD%A3%E6%81%A9%E4%BC%A0%E4%BF%A1%E6%81%AF" target="_blank" rel="noopener noreferrer">迈阿密G20峰会：习特今年将第4次会晤，中美贸易休战能否延长？习近平将替金正恩传信息？</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">习近平即将前往迈阿密出席G20峰会。习近平还将和特朗普进行两人今年的第4次会晤。本届G20峰会关注的焦点问题是什么？中美贸易休战能否延长？在乌克兰战争、伊朗战争和朝鲜问题等这些地缘政治问题上，在全球经济增长、能源与AI监管问题上，本届G20峰会能否取得突破？</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">乌克兰和俄罗斯表示支持特朗普提议的圣诞节和新年停火</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>BBC World</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">Putin and Zelensky held separate calls with Trump to discuss a planned prisoner swap and ceasefire proposals.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.aljazeera.com/news/2026/12/11/putin-and-zelenskyy-support-proposal-for-russia-ukraine-holiday-ceasefire?traffic_source=rss" target="_blank" rel="noopener noreferrer">普京和泽连斯基支持俄乌节日停火提议</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Al Jazeera</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">US President Trump says temporary ceasefires to be held over the New Year and Orthodox Christmas holidays.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ifanr.com/1700690?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">早报｜GPT-6.3 Astra发布，额度翻三倍/《影之刃零》获TGA最佳动作游戏/OpenAI在上海设子公司</a></h3>
+          <div class="meta"><span>爱范儿</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">· iPhone 分期逾期可被贷款方限制使用，电话和信息仍可用 · Google 工程师因 AI 安全担忧离职，称公司违背武器开发承诺 · 任天堂公布《黄昏血族》限定版 Switch 2，明年 3 月与游戏同日发售 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/040/799.htm" target="_blank" rel="noopener noreferrer">开发者推出第三方同步应用 Galaxios，让 Galaxy Watch 7 及后续机型可与苹果 iPhone 配对</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">IT之家 12 月 12 日消息，曾有一段时间，三星 Galaxy Watch 智能手表可以与 iPhone 配对使用，但三星转向 Wear OS 系统后，便取消了对 iPhone 的支持。因此，新款 Galaxy Watch 目前只能与安卓手机配合使用。 不过，近日有独立开发者 SherifRahim 基于此前 WatchBridge 项目的成果开发了一款名为 Galaxios 的免费开源 App，允许 Galaxy Watch 7 及后续机型与苹果 iPhone 配对。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/040/805.htm" target="_blank" rel="noopener noreferrer">三星 One UI 9.5 酝酿打通两款影像应用，滤镜创作拍摄一条龙</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">IT之家 12 月 12 日消息，科技媒体 SamMobile 昨日（12 月 11 日）发布博文，报道称 三星正在为 Expert RAW 开发自定义滤镜功能，这也是 Expert RAW 首次支持色彩滤镜。 IT之家注：Expert RAW 是三星为 Galaxy 旗舰手机推出的专业相机应用，面向希望掌控曝光、对焦、白平衡等参数的摄影爱好者，主打在拍摄时提供接近单反的手动控制，并保存保留更多细节的 RAW 格式照片，方便后期深度编辑。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/1f659276-6b8d-47a9-8eab-72d02a3b3b73?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">特朗普、普京和泽连斯基同意在乌克兰实施“节日停火”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">US president says Russian leader to pause fighting after ‘productive’ phone call</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bloomberg.com/news/articles/2026-12-12/modi-eyes-major-trade-deals-in-global-trip-as-us-talks-drag-on" target="_blank" rel="noopener noreferrer">随着美印谈判陷入僵局，莫迪在全球之行中着眼于达成重大贸易协议</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Bloomberg · Markets</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">Indian Prime Minister Narendra Modi is looking to seal two major trade deals in just over a week, seeking to shed his country’s protectionist image and build new partnerships in the face of still uncertain US ties.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nasa.gov/aeronautics/aeronautics-stem/bga/historical-wind-tunnel-gallery/" target="_blank" rel="noopener noreferrer">历史风洞画廊</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>NASA</span><span class="dot">·</span><span>6 小时前</span></div>
+          <p class="summary">BEGINNER’S GUIDE TO AERONAUTICS As an additional feature for the Beginner’s Guide to Wind Tunnels, we are including a gallery of photographs of wind tunnels. These are historical photographs of wind tunnels currently used by NASA.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.space.com/space-exploration/human-spaceflight/hannukah-in-space-nasa-astronaut-spins-a-dreidel-aboard-the-international-space-station-video" target="_blank" rel="noopener noreferrer">太空中的光明节！NASA宇航员在国际空间站上旋转陀螺（视频）</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Space.com</span><span class="dot">·</span><span>7 小时前</span></div>
+          <p class="summary">How does a dreidel spin in space? NASA astronaut Jessica Meir put this question to the test while celebrating Hanukkah aboard the International Space Station (ISS). Tonight (Dec. 11) marks the final night of Hanukkah this year.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/nba/news/nba-cup-final-hinkle-fieldhouse-indianapolis-indiana-celtics-spurs/" target="_blank" rel="noopener noreferrer">将NBA杯决赛从拉斯维加斯移至历史悠久的欣克尔体育馆的幕后故事</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>55 分钟前</span></div>
+          <p class="summary">After three years in Las Vegas, the historic 9,100-seat venue in Indianapolis emerged as the perfect fit</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/red-bull-performance-degradation-a-serious-issue-to-fix-over-winter/10882033/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">红牛车队：“性能下降”是F1休赛期需要解决的严重问题</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>10 小时前</span></div>
+          <p class="summary">When Max Verstappen said his Red Bull Formula 1 car felt like it was &quot;made of paper&quot; after qualifying for September&#x27;s Italian Grand Prix, he was trying to articulate a technical issue which had been vexing him and the team for months – and which continued to d…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.theguardian.com/sport/2026/dec/11/pelicans-trade-trey-murphy-iii-and-jordan-poole-to-nets-for-michael-porter-jr-and-terance-mann" target="_blank" rel="noopener noreferrer">鹈鹕队将特雷·墨菲三世和乔丹·普尔交易至篮网队，换来迈克尔·波特和小特伦斯·曼恩</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>The Guardian · Sport</span><span class="dot">·</span><span>7 小时前</span></div>
+          <p class="summary">Pelicans get two first-round draft picks as part of deal Murphy III spent entire NBA career with New Orleans Porter Jr averaging 20.3 points for Brooklyn this season Trey Murphy III and Jordan Poole were traded to the Brooklyn Nets by the New Orleans Pelicans…</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gcores.com/articles/223440" target="_blank" rel="noopener noreferrer">Behaviour独立游戏新厂牌Miss Behaviour 携手小团队打造惊悚体验，首次亮相 WePlay</a></h3>
+          <div class="meta"><span>机核</span><span class="dot">·</span><span>2 分钟前</span></div>
+          <p class="summary">Miss Behaviour 团队与《黎明杀机》《七日杀》和《暗黑地牢》一同参展WePlay。活动已于 11 月 21 日至 22 日举行。Miss Behaviour 作为 Behaviour Interactive 的独立游戏发行品牌，在加拿大展馆及 Behaviour 展台亮相，展示了一系列即将推出的恐怖游戏。 惊悚又独特 Miss Behaviour 在《黎明杀机》十周年直播活动中首次公布，是 Behaviour Interactive 旗下专注于独立恐怖游戏的发行品牌，致力于发掘并扶持新一代优秀恐怖游戏。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.polygon.com/free-games-right-now-steam-epic-ps-plus-dec-11-17/" target="_blank" rel="noopener noreferrer">Steam、Epic和Xbox上目前的所有免费游戏（12月11日至17日）</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Polygon</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">Check out the free games you can try out this week across all digital platforms.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gamespot.com/videos/amazon-lunas-latest-releases-discussed/" target="_blank" rel="noopener noreferrer">讨论Amazon Luna的最新发布</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>GameSpot</span><span class="dot">·</span><span>54 分钟前</span></div>
+          <p class="summary">Gamespot hosts discuss the latest releases and the new musical trailer spotlighting what’s on Amazon Luna.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 10:02（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>3 个源暂时不可用</summary><pre>ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>
