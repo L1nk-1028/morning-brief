@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年12月14日 · 星期一 · 早上好</p>
+    <p class="stats">约 9 分钟读完 · 48 个信息源 · 1457 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E6%B3%95%E5%9B%BD%E6%8A%A5%E7%BA%B8%E6%91%98%E8%A6%81/20261213-%E7%89%B9%E6%9C%97%E6%99%AE%E7%9A%84g20%E8%A1%A8%E6%BC%94%E7%A7%80%E5%9C%BA%E5%B7%B2%E5%B0%B1%E7%BB%AA%EF%BC%8C%E9%AB%98%E5%85%89%E6%97%B6%E5%88%BB%E7%95%99%E7%BB%99%E4%B8%8E%E4%B9%A0%E8%BF%91%E5%B9%B3%E7%9A%84%E5%8F%8C%E8%BE%B9%E4%BC%9A%E6%99%A4" target="_blank" rel="noopener noreferrer">特朗普的G20表演秀场已就绪，高光时刻留给与习近平的双边会晤</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.france24.com/en/americas/20261214-eu-xi-trade-g20-summit" target="_blank" rel="noopener noreferrer">G20峰会召开前夕，欧盟领导人敦促习近平主席在贸易问题上取得“切实和持久”的成果</a>
+          <span class="top-source">France 24</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.npr.org/2026/12/13/nx-s1-6072193/the-era-of-globalism-is-over-says-the-trump-administration-ahead-of-g20-summit" target="_blank" rel="noopener noreferrer">特朗普政府在G20峰会前表示，全球主义的时代已经结束</a>
+          <span class="top-source">NPR · World</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.chinanews.com.cn/gn/2026/12-14/10748103.shtml" target="_blank" rel="noopener noreferrer">习近平会见欧洲理事会主席科斯塔、欧盟委员会主席冯德莱恩</a>
+          <span class="top-source">中新网 · 国内</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">以芯片为抵押的人工智能债务交易额超过2000亿美元</a>
+          <span class="top-source">Financial Times</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-14/10748109.shtml" target="_blank" rel="noopener noreferrer">习近平会见德国总理默茨</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>15 分钟前</span></div>
+          <p class="summary">新华社美国迈阿密12月13日电(记者孙浩#8195;吴晓凌)当地时间12月13日晚，国家主席习近平在迈阿密出席二十国集团峰会期间会见德国总理默茨。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-14/10748103.shtml" target="_blank" rel="noopener noreferrer">习近平会见欧洲理事会主席科斯塔、欧盟委员会主席冯德莱恩</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>27 分钟前</span></div>
+          <p class="summary">新华社美国迈阿密12月13日电(记者杨依军#8195;高山)当地时间12月13日晚，国家主席习近平在迈阿密出席二十国集团峰会期间会见欧洲理事会主席科斯塔和欧盟委员会主席冯德莱恩。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E8%A6%81%E9%97%BB%E5%88%86%E6%9E%90/20261213-g20-%E4%B9%A0%E8%BF%91%E5%B9%B3%E7%AD%89%E4%B8%96%E7%95%8C%E9%A2%86%E5%AF%BC%E4%BA%BA%E9%99%86%E7%BB%AD%E6%8A%B5%E8%BE%BE%E4%BD%9B%E7%BD%97%E9%87%8C%E8%BE%BE%E5%B7%9E%EF%BC%8C-%E4%BF%84%E4%B9%8C%E5%86%B2%E7%AA%81-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%AE%A1%E6%8E%A7%E7%AD%89%E8%AE%AE%E9%A2%98%E9%A6%96%E5%85%B3%E6%B3%A8" target="_blank" rel="noopener noreferrer">G20 ： 习近平等世界领导人陆续抵达佛罗里达州， 俄乌冲突、人工智能管控等议题受关注</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">周日，中国国家主席习近平及其他世界领导人陆续抵达佛罗里达州，参加由特朗普主办的二十国集团（G20）峰会。棘手的乌克兰冲突及人工智能管控问题，预计都包含在此次峰会的核心议题中。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E6%B3%95%E5%9B%BD%E6%8A%A5%E7%BA%B8%E6%91%98%E8%A6%81/20261213-%E7%89%B9%E6%9C%97%E6%99%AE%E7%9A%84g20%E8%A1%A8%E6%BC%94%E7%A7%80%E5%9C%BA%E5%B7%B2%E5%B0%B1%E7%BB%AA%EF%BC%8C%E9%AB%98%E5%85%89%E6%97%B6%E5%88%BB%E7%95%99%E7%BB%99%E4%B8%8E%E4%B9%A0%E8%BF%91%E5%B9%B3%E7%9A%84%E5%8F%8C%E8%BE%B9%E4%BC%9A%E6%99%A4" target="_blank" rel="noopener noreferrer">特朗普的G20表演秀场已就绪，高光时刻留给与习近平的双边会晤</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>12 小时前</span></div>
+          <p class="summary">本期法国世界报头版大篇幅聚焦2027年法国大选，各党派目前动向、乌克兰军队逐渐蚕食东线战场领土、法国外交部对马克龙的不满、巴黎公共课外托管丑闻不断、迈阿密为即将举办的二十国集团峰会做最后的准备、挪威对俄罗斯的北极策略表达不满等。本次节目中，我们继续为您选取和中国相关的话题做综述。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gj/2026/12-14/10748046.shtml" target="_blank" rel="noopener noreferrer">习近平抵达迈阿密，特朗普第一时间发文称“很荣幸有他到场”，随后更新帖文补充专机抵达画面</a></h3>
+          <div class="meta"><span>中新网 · 国际</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">中新网12月14日电 当地时间12月13日，中国国家主席习近平抵达美国迈阿密，将出席二十国集团领导人第二十一次峰会。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/041/277.htm" target="_blank" rel="noopener noreferrer">IT早报 1214：DeepSeek 等多家大模型与华为昇腾达成合作；11 月国内手机出货量同比降三成；日本相机对华出货量同比腰斩；曝魅族手机用 Flyme 一直需交钱...</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">“IT早报”时间，大家好，现在是 2026 年 12 月 14 日星期一，今天的重要科技资讯有： 1. DeepSeek、Kimi、MiniMax 等多家大模型厂商与华为昇腾达成合作 12 月 12 日，以“AI 新时代共建新生态”为主题的 2026 昇腾开源软件大会，在北京中关村国际创新中心成功举办。大会现场，华为副总裁、计算产品线总裁张熙伟发表致辞。IT之家注意到，除了 DeepSeek 外，其他大模型厂商也在围绕算子、推理、训练适配及超节点等层面与昇腾开展合作。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ifanr.com/1700774?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">早报｜苹果明年新品曝光，智能眼镜、四曲面iPhone或将亮相/充电宝乘机新规拟收紧，仅有3C或不够/OiiOii推出视频模型「大众点评」</a></h3>
+          <div class="meta"><span>爱范儿</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">· OpenAI 公开 12 篇数学手稿，提交 abc 猜想等难题的证明 · 国家发改委将应对 AI 对就业的影响列入 2027 年工作部署 · 11 月国内手机出货量同比下滑三成 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/041/301.htm" target="_blank" rel="noopener noreferrer">特斯拉手机车钥匙新增防盗功能：手机静止时车辆无法启动</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">IT之家 12 月 14 日消息，特斯拉悄然为手机车钥匙新增了一项防盗功能：如果你的手机在一段时间内没有移动过，你的特斯拉将无法启动。 用户 @BLKMDL3 将一部备用 iPhone 遗落在他的 Model 3 中后发现了这项功能。他在 X（原推特）上表示，车子“无法启动，因为它检测到手机处于静止状态”。屏幕上弹出了“检测到手机钥匙处于静止状态”的提示，并要求他操作手机钥匙以启动车辆。 据IT之家了解，这项功能其实并不是为了防范手机被遗忘在车内。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/cj/2026/12-14/10748112.shtml" target="_blank" rel="noopener noreferrer">深圳亚太人文交流活动启幕，中国平安发布“非遗传承综合服务计划”</a></h3>
+          <div class="meta"><span>中新网 · 财经</span><span class="dot">·</span><span>8 分钟前</span></div>
+          <p class="summary">近日，由中央广播电视总台、广东省人民政府联合主办的“山海同辉美美与共——亚太人文交流活动暨《非遗里的中国》特展启动仪式”在深圳平安金融中心举办。中国平安正式发布“平安非遗传承综合服务计划”，以金融力量守护中华文脉，助力优秀传统文化活态传承、走向世界。中央广播电视总台广东总站、财经节目中心与中国平安携手共建的“亚太人文经济金融观察点”同日揭幕。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/cj/2026/12-14/10748104.shtml" target="_blank" rel="noopener noreferrer">爱康集团发布《2026版中国企业家健康绿皮书》</a></h3>
+          <div class="meta"><span>中新网 · 财经</span><span class="dot">·</span><span>23 分钟前</span></div>
+          <p class="summary">爱康集团《2026版中国企业家健康绿皮书》 12月11日-13日，2026(第二十四届)《中国企业家》影响力企业家年会(原中国企业领袖年会)在北京召开。时值“十五五”开局之年，年会以“向新、向优、向好”为精神题眼与核心主线，集结一众杰出企业家、知名学者与行业领军者，共探商业趋势，碰撞思想洞见。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/" target="_blank" rel="noopener noreferrer">在NASA迎来签署协议数量创纪录的一年之际，哈萨克斯坦加入《阿尔忒弥斯协定》</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>NASA</span><span class="dot">·</span><span>9 小时前</span></div>
+          <p class="summary">The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to advance safe and transparent space exploration.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.space.com/space-exploration/satellites/as-ai-advances-can-we-still-rely-on-encryption-to-secure-satellite-communications-op-ed" target="_blank" rel="noopener noreferrer">随着人工智能的进步，我们还能依靠加密来保护卫星通信的安全吗？（评论文章）</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Space.com</span><span class="dot">·</span><span>11 小时前</span></div>
+          <p class="summary">Dr. Jean-François Morizur is the CEO of Cailabs, a world leader in ground-to-satellite optical communications. He contributed this article to Space.com&#x27;s Expert Voices: Op-Ed &amp; Insights . On Nov.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/aston-martin-terminates-controversial-sponsor-deal-with-military-contractor/10882650/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">阿斯顿·马丁终止与军工承包商的F1赞助协议，该协议曾引发争议</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>6 小时前</span></div>
+          <p class="summary">The Aston Martin F1 team has terminated its controversial partnership with US military contractor Ondas amid backlash over the company’s supply of military drones to Israel.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.theguardian.com/sport/2026/dec/13/aston-martin-end-deal-isreali-drone-maker-ondas-backlash-formula-one" target="_blank" rel="noopener noreferrer">阿斯顿·马丁在遭到强烈反弹后终止与以色列无人机制造商 Ondas 的合作协议</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>The Guardian · Sport</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">Several staff members had quit F1 team in protest Partnership ended after divisions made public Aston Martin terminated a commercial and engineering deal with the Israeli drone maker Ondas on Sunday night following the Guardian’s revelations that a number of s…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/nba/news/nba-rumors-pelicans-zion-williamson-nets-cavaliers/" target="_blank" rel="noopener noreferrer">NBA传闻：特雷·墨菲三世与迈克尔·波特·小将的交易后，鹈鹕队接下来会怎样？另外，篮网队是否正在物色一位明星球员？</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>11 小时前</span></div>
+          <p class="summary">The Nets and Pelicans pulled off the biggest trade of the season on Thursday, but neither should be done yet</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.esports.net/news/gaming/esl-keeps-iem-rio-2027-in-brazil-after-blast-exit-expands-arena-playoff-to-eight-teams/" target="_blank" rel="noopener noreferrer">BLAST退出后，ESL将IEM Rio 2027保留在巴西，并将场馆季后赛规模扩大至八支队伍</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Esports.net</span><span class="dot">·</span><span>16 小时前</span></div>
+          <p class="summary">ESL has confirmed IEM Rio 2027 for the Farmasi Arena, a day after BLAST moved its Rio event to Malta. The decision keeps a top-tier ESL Pro Tour CS2 stop in Brazil in 2027 despite uncertainty around the country&#x27;s betting ban.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gcores.com/articles/223478" target="_blank" rel="noopener noreferrer">《九段坂怪奇丛书》正式公布Steam页面</a></h3>
+          <div class="meta"><span>机核</span><span class="dot">·</span><span>40 分钟前</span></div>
+          <p class="summary">由 nekonotes 发行的日式怪奇视觉小说《九段坂怪奇丛书》正式公布 Steam 页面。开发团队表示，本作的故事独立成篇，沿单一剧情推进。剧情文本提供日语、英语、简体中文与繁体中文。 剧情方面，九段坂山彦是大学不可思议研究会的一员。某天，在社团集训时结识的阿莉耶来找他，说起一件怪事：有人在水乃渡的海边看见了一个白色的东西，身子像鱼，却又有几分像人。 山彦拗不过阿莉耶，只好陪她去一趟水乃渡。当地流传着一个传说：异形会从海中现身，预告灾祸。两人抵达后，却发现约他们来的人已经失踪。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nintendolife.com/news/2026/12/the-simpsons-hit-and-run-is-getting-a-switch-2-remaster-in-summer-2027" target="_blank" rel="noopener noreferrer">《辛普森一家：横冲直撞》将于 2027 年夏季推出 Switch 2 移植版</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Nintendo Life</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">Update: &quot;First look&quot; scheduled for April. : Following rumours and stories, we&#x27;ve now got an official confirmation that The Simpsons Hit &amp; Run will be getting a remaster in summer 2027 . Read the full article on nintendolife.com</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 10:10（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>3 个源暂时不可用</summary><pre>ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>
