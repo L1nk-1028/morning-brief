@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年12月16日 · 星期三 · 早上好</p>
+    <p class="stats">约 9 分钟读完 · 47 个信息源 · 1440 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.theguardian.com/us-news/live/2026/dec/15/donald-trump-g20-energy-ai-fisa-bbc-china-latest-news-updates" target="_blank" rel="noopener noreferrer">特朗普表示，他认为普京而非泽连斯基希望达成协议以结束俄乌战争；中美将讨论可能的人工智能监管措施——直播</a>
+          <span class="top-source">The Guardian · World</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261215-%E6%99%AE%E4%BA%AC%E7%BA%BF%E4%B8%8A%E5%87%BA%E5%B8%ADg20%E5%B3%B0%E4%BC%9A-%E5%86%AF%E5%BE%B7%E8%8E%B1%E6%81%A9%E7%AD%89%E4%BF%83%E5%85%B6%E4%BB%8A%E6%97%A5%E7%BB%93%E6%9D%9F%E9%80%89%E6%8B%A9%E7%9A%84%E6%88%98%E4%BA%89" target="_blank" rel="noopener noreferrer">普京线上出席G20峰会 冯德莱恩等促其今日结束选择的战争</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.france24.com/en/americas/20261215-european-leaders-confront-putin-over-ukraine-war-at-g20-summit" target="_blank" rel="noopener noreferrer">欧洲领导人在G20峰会上就乌克兰战争与普京交锋</a>
+          <span class="top-source">France 24</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.bloomberg.com/news/articles/2026-12-15/lula-seeks-deeper-ties-with-xi-in-critical-minerals-ai-at-g20" target="_blank" rel="noopener noreferrer">习近平和卢拉在G20峰会上着眼于在关键矿产和人工智能方面深化关系</a>
+          <span class="top-source">Bloomberg · Markets</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.chinanews.com.cn/gn/2026/12-16/10749431.shtml" target="_blank" rel="noopener noreferrer">习近平出席二十国集团领导人峰会欢迎晚宴</a>
+          <span class="top-source">中新网 · 国内</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-16/10749417.shtml" target="_blank" rel="noopener noreferrer">习言道｜人工智能不能成为“富国和富人的游戏”</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">当地时间12月15日，国家主席习近平在二十国集团领导人迈阿密峰会第三阶段会议关于“创新”议题的讲话中指出——</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-16/10749410.shtml" target="_blank" rel="noopener noreferrer">习近平继续出席二十国集团领导人第二十一次峰会</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">中新社美国迈阿密12月15日电 (记者 郭金超 黄钰钦 谢雁冰)当地时间12月15日，中国国家主席习近平在迈阿密继续出席二十国集团领导人第二十一次峰会，围绕“能源富足”和“创新”议题发表重要讲话。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E7%BE%8E%E6%B4%B2/20261215-%E9%BB%84%E4%BB%81%E5%8B%8B%E7%BC%BA%E5%B8%AD%E7%89%B9%E6%9C%97%E6%99%AE%E6%99%9A%E5%AE%B4%EF%BC%8C%E7%BE%8E%E8%AE%AE%E5%91%98%E4%BF%83%E6%94%B6%E7%B4%A7%E5%AF%B9%E5%8D%8Eai%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6" target="_blank" rel="noopener noreferrer">黄仁勋缺席特朗普晚宴，美议员促收紧对华AI芯片出口管制</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">美国国会对先进人工智能（AI）芯片流向中国的疑虑升温。 众议院中国问题特别委员会主席穆勒纳尔（John Moolenaar）敦促特朗普政府进一步收紧对华芯片出口限制，包括扩大受制裁中国企业名单，以及限制中国企业透过海外及美国境内数据中心租用AI运算资源。 与此同时，美国国会正加大对英伟达（Nvidia）及其执行长黄仁勋的关注，调查受管制的美国先进芯片会否透过第三方流入中国。 黄仁勋虽获邀，但最终还是没有出席特朗普晚宴。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E7%BE%8E%E6%B4%B2/20261215-%E8%B0%83%E6%9F%A5-%E8%A7%A3%E6%94%BE%E5%86%9B%E6%8C%81%E7%BB%AD%E9%87%87%E8%B4%AD%E8%8B%B1%E4%BC%9F%E8%BE%BE%E6%99%B6%E7%89%87-%E6%B6%89%E6%A0%B8%E6%AD%A6%E4%B8%8Eai%E5%86%9B%E4%BA%8B%E9%A1%B9%E7%9B%AE" target="_blank" rel="noopener noreferrer">调查：解放军持续采购英伟达晶片 涉核武与AI军事项目</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>7 小时前</span></div>
+          <p class="summary">美国哥伦比亚广播公司（CBS News）报道，根据风险情报公司Strider Technologies分析超过300份中国政府采购纪录，自2023年以来，中国解放军及相关机构至少发起304项采购案，寻求取得英伟达（Nvidia）人工智能晶片，其中64项涉及美国已禁止出口中国的高阶晶片。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.theguardian.com/us-news/live/2026/dec/15/donald-trump-g20-energy-ai-fisa-bbc-china-latest-news-updates" target="_blank" rel="noopener noreferrer">特朗普表示，他认为普京而非泽连斯基希望达成协议以结束俄乌战争；中美将讨论可能的人工智能监管措施——直播</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>The Guardian · World</span><span class="dot">·</span><span>19 分钟前</span></div>
+          <p class="summary">美国总统表示，与中国国家主席的会谈将包括“我们是否希望设置相互的防护措施，或者我们是否希望不设置防护措施”订阅美国突发新闻</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/042/534.htm" target="_blank" rel="noopener noreferrer">IT早报 1216：DeepSeek 用华为加速卡算子效率升至 3.57 倍；曝小米 SU7 加长版 SU9 现身北京通州；曝红果短剧试水付费免广告...</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">“IT早报”时间，大家好，现在是 2026 年 12 月 16 日星期三，今天的重要科技资讯有： 1. 国产 AI 算力新引擎：DeepSeek 携手华为开发评测集，昇腾效率暴涨 3.57 倍 在 12 月 14 日发布的公告中，深度求索（DeepSeek）公司首次明确在英伟达和华为加速卡上联合训练 DeepSeek-V4.1-Flash-1214 模型。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/042/533.htm" target="_blank" rel="noopener noreferrer">既售卖芯片又提供资金，曝英伟达为甲骨文 AI 基建提供 157 亿美元融资</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">IT之家 12 月 16 日消息，当地时间 15 日，据 Semafor 报道，甲骨文本周披露的 157 亿美元 （IT之家注：现汇率约合 1,052.17 亿元人民币） 融资额度由英伟达提供。通过这笔交易，英伟达对 使用其芯片的 AI 基础设施建设项目的融资参与程度 将进一步加深。 当地时间 14 日，甲骨文在第二财季财报电话会议上披露了这笔抵押融资安排，供应商的名称则未公布。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ifanr.com/1701805?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">早报｜iPhone Duo壁纸将支持动态变色/iOS 27.4 Beta推送/高通联发科旗舰芯片再涨价</a></h3>
+          <div class="meta"><span>爱范儿</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">· DeepSeek 一天两次服务中断，12 月以来已出现 6 次异常 · 国行 Switch 将于 12 月 31 日停止维修 · 问界新 M7 上市，增程版 28.98 万元起 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bloomberg.com/news/videos/2026-12-16/trump-says-he-wasn-t-positive-or-negative-on-putin" target="_blank" rel="noopener noreferrer">特朗普表示，他对普京既不持正面态度，也不持负面态度</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Bloomberg · Markets</span><span class="dot">·</span><span>32 分钟前</span></div>
+          <p class="summary">President Donald Trump says he wasn&#x27;t &quot;positive or negative&quot; when asked about the response to Russian President Vladimir Putin&#x27;s address at the G20 summit in Florida.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/cj/2026/12-16/10749426.shtml" target="_blank" rel="noopener noreferrer">一张AI账单，折射人工智能消费新趋势</a></h3>
+          <div class="meta"><span>中新网 · 财经</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">《中国经济周刊》记者 谢 玮</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.space.com/astronomy/mars/a-dead-nasa-mars-orbiter-could-help-find-a-holy-grail-in-the-search-for-red-planet-life" target="_blank" rel="noopener noreferrer">一艘报废的美国宇航局火星轨道器可能有助于在寻找火星生命的过程中找到“圣杯”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Space.com</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">Mars Odyssey is dead, but the hunt for potentially habitable spots on Mars with its data lives on. The long-running NASA mission, out of fuel , was shut down this month after 25 years of service at Mars. But its archive of images is vast.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.sciencenews.org/article/fda-galleri-multicancer-detection-blood-test" target="_blank" rel="noopener noreferrer">美国食品药品监督管理局（FDA）批准了首项多癌筛查血液检测</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Science News</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">Approval of the Galleri test came despite reservations from experts. But many say next-generation versions could be beneficial.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/jacques-villeneuve-blasts-hamilton-and-leclerc-as-children-throwing-their-toys-out-of-the-pram/10882942/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">雅克·维伦纽夫：弗雷德·瓦塞尔在刘易斯·汉密尔顿和查尔斯·勒克莱尔的冲突中无能为力</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>51 分钟前</span></div>
+          <p class="summary">Jacques Villeneuve is not pinning Ferrari’s leadership collapse solely on Fred Vasseur. Speaking on Sky Sports News after Vasseur resigned from his role as team principal with immediate effect citing &quot;personal reasons&quot;, the 1997 Formula 1 world champion aimed…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/prediction/news/spurs-vs-cavaliers-odds-nba-picks-prediction-start-time-use-polymarket-promo-code-cbssports-for-25-bonus/" target="_blank" rel="noopener noreferrer">马刺对骑士赔率、NBA投注、预测、开赛时间：使用 Polymarket 优惠码 CBSSPORTS，即可获得 25 美元奖金</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">San Antonio and Cleveland face off in the NBA on Tuesday, and you can make picks for the game at Polymarket</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bbc.co.uk/sport/formula1/articles/cq0l3dnrw3ngo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">维斯塔潘的比赛工程师兰比亚塞将于 7 月加盟迈凯伦</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>BBC Sport</span><span class="dot">·</span><span>7 小时前</span></div>
+          <p class="summary">McLaren reach a deal with Red Bull for Max Verstappen&#x27;s former race engineer Gianpiero Lambiase to join as their chief racing officer on 1 July next year.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gcores.com/articles/223552" target="_blank" rel="noopener noreferrer">《黑神话：悟空》冬季七折优惠即将开启</a></h3>
+          <div class="meta"><span>机核</span><span class="dot">·</span><span>1 分钟前</span></div>
+          <p class="summary">《黑神话：悟空》冬季特卖即将到来，全平台数字版本（标准版、豪华版、豪华升级包）届时将开启七折优惠活动。官方表示，气温骤降，手脚易凉，是时候启动《黑神话：悟空》，给屋里升升温了。 各平台具体打折时间（北京时间）如下： PlayStation Store、微软商店、Epic游戏商城：12月21日 0时 - 1月7日 24时 Steam、WeGame：12月18日 2时 - 1月5日 2时</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.esports.net/news/gaming/host-indonesia-opens-wec26-push-against-egypt-as-157-national-teams-chase-500000/" target="_blank" rel="noopener noreferrer">东道主印度尼西亚在 WEC26 赛事中对阵埃及，157 支国家队将争夺 50 万美元奖金</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Esports.net</span><span class="dot">·</span><span>14 小时前</span></div>
+          <p class="summary">Indonesia began its home campaign at the IESF World Esports Championship in Banten with an MLBB opener against Egypt. The host has won two recent WEC MLBB titles and is also competing in CS2 and Dota 2 at an event that came together on a short timeline.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nintendolife.com/news/2026/12/fire-emblem-fortunes-weave-version-1-2-0-now-live-here-are-the-full-patch-notes" target="_blank" rel="noopener noreferrer">《火焰纹章：命运之织》（版本 1.2.0）现已上线，以下是完整的补丁说明</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Nintendo Life</span><span class="dot">·</span><span>6 分钟前</span></div>
+          <p class="summary">Wave 2 and free content added. The Switch 2 exclusive Fire Emblem: Fortune&#x27;s Weave has today received an new update, bumping it up to Version 1.2.0 . As previously revealed it comes loaded with a free update and &#x27;Wave 2&#x27; of the Expansion Pass DLC.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 09:31（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>4 个源暂时不可用</summary><pre>NASA：HTTP 429
+ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>
