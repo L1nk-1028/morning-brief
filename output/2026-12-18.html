@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年12月18日 · 星期五 · 早上好</p>
+    <p class="stats">约 9 分钟读完 · 48 个信息源 · 1444 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E6%94%BF%E6%B2%BB/20261217-%E7%89%B9%E6%9C%97%E6%99%AE-%E4%B8%8E%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%BC%9A%E6%99%A4%E6%97%B6%E5%BE%88%E5%B0%91%E8%B0%88%E5%8F%8A%E5%8F%B0%E6%B9%BE%E9%97%AE%E9%A2%98" target="_blank" rel="noopener noreferrer">特朗普：与习近平会晤时很少谈及台湾问题</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.theguardian.com/world/2026/dec/17/gaza-police-egypt-trump" target="_blank" rel="noopener noreferrer">埃及与特朗普的和平委员会达成协议后，将在加沙培训新的警察部队</a>
+          <span class="top-source">The Guardian · World</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.france24.com/en/americas/20261217-trump-backs-hypothetical-vance-rubio-joint-ticket-for-2028-presidential-election" target="_blank" rel="noopener noreferrer">特朗普支持2028年总统大选的范斯-鲁比奥搭档组合（假设）</a>
+          <span class="top-source">France 24</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/" target="_blank" rel="noopener noreferrer">美国宇航局领导人吉恩·克兰兹将讨论月球基地任务控制中心</a>
+          <span class="top-source">NASA</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.chinanews.com.cn/gn/2026/12-18/10750783.shtml" target="_blank" rel="noopener noreferrer">九部门印发《国家人形机器人产业标准体系建设指南（2026版）》</a>
+          <span class="top-source">中新网 · 国内</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-17/10750660.shtml" target="_blank" rel="noopener noreferrer">时评丨元首高频互访 中美重新定义大国相处之道</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>11 小时前</span></div>
+          <p class="summary">当地时间12月15日晚，习近平主席在迈阿密同美国总统特朗普举行会晤。这是中美元首今年第四次会晤。2026年，从北京、华盛顿、深圳到迈阿密，两国元首一年四度聚首，实现两次互访，再次刷新中美交往历史。作为世界上最复杂、最重要的双边关系之一，中美竞争与合作交织，如何跨越所谓“修昔底德陷阱”，开创大国交往互动的新范式，全世界都在等一个答案。本期《时评》带你读懂元首高频互动背后，两个大国的相处之道。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-18/10750783.shtml" target="_blank" rel="noopener noreferrer">九部门印发《国家人形机器人产业标准体系建设指南（2026版）》</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>12 分钟前</span></div>
+          <p class="summary">12月18日，工业和信息化部等九部门印发《国家人形机器人产业标准体系建设指南(2026版)》。指南提出，到2028年，建成系统科学、协调配套的人形机器人产业标准体系，完成至少100项关键标准制定，开展标准宣贯和实施推广的企事业单位超过200家，为人形机器人产业高质量发展提供坚实支撑。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E6%B3%95%E5%9B%BD%E4%B8%96%E7%95%8C%E6%8A%A5/20261217-%E5%9C%A8%E4%B8%AD%E5%9B%BD%EF%BC%8C%E8%A2%AB%E5%BA%9F%E5%BC%83%E7%9A%84%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E6%88%96%E4%BD%8E%E8%B4%9F%E8%8D%B7%E8%BF%90%E8%A1%8C%E7%9A%84%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E8%B6%8A%E6%9D%A5%E8%B6%8A%E5%A4%9A" target="_blank" rel="noopener noreferrer">在中国，被废弃的数据中心或低负荷运行的数据中心越来越多</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">法国世界报刊出的文章指出，在中国，被废弃的数据中心或 低负荷运行的数据中心越来越多。 文章表示，有些数据中心被废弃，是因为，它们装载的是低端芯片或中端芯片，已无法跟上人工智能（AI）大模型的发展步伐。数十座由市级政府或省级政府建设的数据中心就是属于这种情况。还有一些数据中心项目是因为资金不足而被迫取消了。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E7%BE%8E%E6%B4%B2/20261217-%E5%8D%A2%E7%89%B9%E5%B0%BC%E5%85%8B%E5%B0%B1%E5%AF%B9%E5%8D%8E%E8%8A%AF%E7%89%87%E5%87%BA%E5%8F%A3%E7%9B%91%E7%AE%A1%E9%97%AE%E9%A2%98%E6%8E%A8%E8%B4%A3-%E5%BC%95%E5%8F%91%E5%9B%BD%E4%BC%9A%E4%B8%A4%E5%85%9A%E4%B8%8D%E6%BB%A1" target="_blank" rel="noopener noreferrer">卢特尼克就对华芯片出口监管问题推责 引发国会两党不满</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">美国商务部长卢特尼克周四（12月17日）在国会听证会上，将备受争议的对华芯片出口监管问题归咎于英伟达公司及特朗普政府其他高官，引发两党参议员强烈不满，部分议员甚至要求他辞职。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gj/2026/12-18/10750763.shtml" target="_blank" rel="noopener noreferrer">俄外交部：日方须以实际行动重新审视对俄政策</a></h3>
+          <div class="meta"><span>中新网 · 国际</span><span class="dot">·</span><span>19 分钟前</span></div>
+          <p class="summary">中新社莫斯科12月17日电 俄罗斯外交部发言人扎哈罗娃17日就日本驻俄大使武藤显的相关言论回答媒体提问时表示，只有日方以具体行动证明其重新审视了当前对俄不友好政策，恢复两国全面政治对话与经济往来的道路才可能开启。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/043/801.htm" target="_blank" rel="noopener noreferrer">本地跑大模型提速 1.6 倍：谷歌联手英伟达、苹果、英特尔，打通全平台 AI 算力</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">IT之家 12 月 18 日消息，谷歌开发者博客昨日（12 月 17 日）发布博文，宣布携手英伟达、苹果、英特尔公司， 增强跨平台端侧推理运行时 LiteRT，从而让 Gemma 4 在电脑上跑得更快、更省电。 IT之家注：LiteRT 是 Google AI Edge 推出的跨平台端侧推理运行时，能让 AI 模型不必依赖云端，直接在手机、电脑等设备上运行。 LiteRT 与芯片厂商合作，新增了三个桌面加速后端。开发者通过同一套可移植 API 调用它们，不用做厂商专属改写，也不用手动构建引擎。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/043/817.htm" target="_blank" rel="noopener noreferrer">安卓版 OpenAI Skydive 登场：0.1 秒听懂指令，AI 可看菜单找最便宜拉面</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>49 分钟前</span></div>
+          <p class="summary">IT之家 12 月 18 日消息，开发者保罗 · 罗森（Paolo Rosson）昨日（12 月 17 日）在 X 平台发布推文， 展示了在 三星 Galaxy Z Fold8 折叠手机上，成功复刻了 OpenAI 的 Skydive 核心交互功能，实现完全本地化的语音控制体验。 Skydive 是 OpenAI 推出的电脑操控型 AI 智能体，可按指令接管电脑执行操作，官方称其默认模式速度最高提升 17 倍，最快模式提升 26 倍，每分钟点击超过 300 次。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.macrumors.com/2026/12/17/airpods-pro-hearing-health-mexico/" target="_blank" rel="noopener noreferrer">AirPods Pro助听器功能在墨西哥推出</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>MacRumors</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">Apple is expanding the AirPods Pro 2 and AirPods Pro 3 Hearing Test and Hearing Aid functionality to Mexico. Hearing tests can be taken by connecting the AirPods Pro 2 or ‌AirPods Pro 3‌ to an iPhone running iOS 26 or later.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/ad0b0a5c-df5c-404d-94d9-3af2a0d99584?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">随着交易者在年底行情中重新转向人工智能股票，纳斯达克指数飙升</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">Nvidia leads way higher after weeks of volatile trading on Wall Street</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/76c7daff-165c-48a3-9091-5a840f5c0579?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">卢特尼克就英伟达丑闻指责贝森特和其他特朗普政府官员</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">US attorney-general casts doubt on commerce secretary’s claim that the suspected spy Alice Huang will soon be indicted</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/" target="_blank" rel="noopener noreferrer">美国宇航局领导人吉恩·克兰兹将讨论月球基地任务控制中心</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>NASA</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">在炉边谈话中，美国宇航局将于美国东部时间12月21日（星期一）上午10:30从该局的约翰逊航天中心直播，分享该局支持月球基地和阿尔忒弥斯计划的愿景。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://science.nasa.gov/blog/curiosity-blog-sols-5097-5103-flaky-layers-and-a-sprinkling-of-dark-pebbles/" target="_blank" rel="noopener noreferrer">“好奇”号博客，火星日 5097–5103：片状岩层和零星的深色鹅卵石</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>NASA</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">Written by Lucy Lim, Planetary Scientist at NASA’s Goddard Space Flight Center Earth planning date: Friday, Dec. 11, 2026 This week we had to say goodbye to one of Curiosity’s longtime data relay partners, the Mars Odyssey orbiter.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/nba/news/nba-expansion-draft-roster-building-proposals-las-vegas-seattle/" target="_blank" rel="noopener noreferrer">NBA扩军：随着对拉斯维加斯和西雅图球队的投票即将进行，解读新的选秀和阵容组建方案</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>2 小时前</span></div>
+          <p class="summary">A vote welcoming Las Vegas into the NBA is expected next week, with Seattle to follow in 2027</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/karun-chandhok-urges-ferrari-to-put-lewis-hamilton-in-the-room-to-pick-fred-vasseurs-replacement/10883097/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">F1评论员敦促法拉利让刘易斯·汉密尔顿“参与决策”，以选出弗雷德·瓦塞尔的继任者</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>7 小时前</span></div>
+          <p class="summary">Ferrari is racing to find a permanent replacement for Fred Vasseur before the 2027 Formula 1 season begins, and Sky Sports pundit Karun Chandhok believes the Scuderia has its most valuable advisor sitting inside the garage.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bbc.co.uk/sport/motorsport/articles/ckwy99593lx8o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">对于印地赛车新秀邓恩来说，F1梦想“尚未结束”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>BBC Sport</span><span class="dot">·</span><span>7 小时前</span></div>
+          <p class="summary">Formula 2 champion Alex Dunne says his goal of racing in Formula 1 is &quot;not finished&quot; as he eyes up a possible dual-role along with his confirmed IndyCar schedule.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gcores.com/articles/223656" target="_blank" rel="noopener noreferrer">美国民俗恐怖惊悚游戏《血色鹿影》将于1月19日凌晨发售</a></h3>
+          <div class="meta"><span>机核</span><span class="dot">·</span><span>14 分钟前</span></div>
+          <p class="summary">Daedalic Entertainment 与开发商 One O One Games 今日公布了民俗恐怖惊悚游戏《血色鹿影》的发售日期。游戏将于 2027年1月19日凌晨 发售。本次公布发售日期的同时，游戏也已开启预购，并在 Steam 推出 PC 试玩版。 《血色鹿影》现已开放 PlayStation 5 和 Xbox Series X|S 版本预购。Nintendo Switch 版将于2027年1月4日开放预购。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gamespot.com/articles/sony-is-in-no-rush-for-ps6-as-it-says-ps5-is-doing-very-well/" target="_blank" rel="noopener noreferrer">索尼并不急于推出PS6，因为它表示PS5的“表现非常好”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>GameSpot</span><span class="dot">·</span><span>5 小时前</span></div>
+          <p class="summary">The PlayStation 5 is doing &quot;very well,&quot; according to Sony CEO Hiroko Totoki, and as such, the company is not &quot;aggressively&quot; pursuing a next-generation platform.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nintendolife.com/news/2026/12/professor-layton-and-the-new-world-of-steam-update-incoming-here-are-the-patch-notes" target="_blank" rel="noopener noreferrer">《雷顿教授与蒸汽新世界》即将更新，以下是补丁说明</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Nintendo Life</span><span class="dot">·</span><span>6 小时前</span></div>
+          <p class="summary">Adjustments, bug fixes, and more. Level-5 has released a new update for Professor Layton and The New World of Steam for PS5 and Steam, with Switch 1 and 2 expected to arrive at a later date thanks to differences in update schedules.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 09:24（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>3 个源暂时不可用</summary><pre>ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>
