@@ -1,15 +1,12 @@
 {
-  "generated_at": "2026-12-23T06:16:39.847755+00:00",
-  "total_items": 1385,
-  "ok_sources": 45,
-  "failed_sources": 6,
+  "generated_at": "2026-12-24T06:24:13.101063+00:00",
+  "total_items": 1462,
+  "ok_sources": 48,
+  "failed_sources": 3,
   "errors": [
-    "France 24：HTTP 403",
-    "法广 · 中文：HTTP 403",
     "ESPN · NBA：返回内容不是 RSS/Atom（）",
     "ESPN · F1：返回内容不是 RSS/Atom（）",
-    "ESPN · Soccer：返回内容不是 RSS/Atom（）",
-    "PlayStation Blog：请求超时"
+    "ESPN · Soccer：返回内容不是 RSS/Atom（）"
   ],
   "llm_used": false,
   "llm_error": "",
