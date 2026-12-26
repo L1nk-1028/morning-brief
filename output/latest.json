@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-25T06:27:12.003006+00:00",
-  "total_items": 1470,
-  "ok_sources": 48,
-  "failed_sources": 3,
+  "generated_at": "2026-12-26T06:14:18.438125+00:00",
+  "total_items": 1390,
+  "ok_sources": 47,
+  "failed_sources": 4,
   "errors": [
+    "Nature：HTTP 503",
     "ESPN · NBA：返回内容不是 RSS/Atom（）",
     "ESPN · F1：返回内容不是 RSS/Atom（）",
     "ESPN · Soccer：返回内容不是 RSS/Atom（）"
