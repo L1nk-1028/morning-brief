@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2026年12月30日 · 星期三 · 早上好</p>
+    <p class="stats">约 10 分钟读完 · 47 个信息源 · 1448 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.chinanews.com.cn/gj/2026/12-30/10757148.shtml" target="_blank" rel="noopener noreferrer">特朗普错失“大结果”，内塔尼亚胡有了新“退展”，黄仁勋打赢“复活赛”……2026国际面孔大盘点</a>
+          <span class="top-source">中新网 · 国际</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street" target="_blank" rel="noopener noreferrer">Trump likely violating constitution with Truth Social posts fed to Wall Street, judge finds</a>
+          <span class="top-source">The Guardian · World</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E6%B3%95%E5%9B%BD%E4%B8%96%E7%95%8C%E6%8A%A5/20261229-%E5%8F%B0%E6%B9%BE%E9%97%AE%E9%A2%98-%E7%89%B9%E6%9C%97%E6%99%AE%E4%B8%8D%E6%96%AD%E5%90%91%E4%B8%AD%E5%9B%BD%E8%AE%A9%E6%AD%A5%EF%BC%8C%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%8F%96%E5%BE%97%E9%87%8D%E8%A6%81%E5%A4%96%E4%BA%A4%E8%83%9C%E5%88%A9" target="_blank" rel="noopener noreferrer">台湾问题：“特朗普不断向中国让步，习近平取得重要外交胜利”</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.ft.com/content/57666aba-8ea5-4edf-ae60-21bf45c1bf31?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">How China’s illicit Nvidia chip trade intersects with its AI industry</a>
+          <span class="top-source">Financial Times</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.chinanews.com.cn/gn/2026/12-30/10757222.shtml" target="_blank" rel="noopener noreferrer">中国地震科学实验场红河断裂科学钻探工程主孔顺利钻达3000米</a>
+          <span class="top-source">中新网 · 国内</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-30/10757219.shtml" target="_blank" rel="noopener noreferrer">报告：“十四五”时期中国卫生健康资金投入力度持续加大</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>38 分钟前</span></div>
+          <p class="summary">中新网北京12月30日电 (记者 郭超凯 谢雁冰)国务院关于财政卫生健康资金分配和使用情况的报告29日提请全国人大常委会会议审议。报告显示，“十四五”时期，各地区各有关部门持续加大卫生健康资金投入力度，着力完善投入机制，不断优化投入结构，为卫生健康事业发展提供有力支撑。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2026/12-30/10757106.shtml" target="_blank" rel="noopener noreferrer">国台办回应特朗普表态称台湾属中国</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">中新网12月30日电 12月30日，国务院台办举行例行新闻发布会。有记者问，近日，美国总统特朗普表示，不会签署针对中国的“芯片出口管制法案”，指责相关立法破坏了美中之间“有史以来最好的关系”，并表示台湾“无论你喜不喜欢，都被所有人视为中国的一部分”。民进党当局指责特朗普发表“错误言论”，宣称“两岸互不隶属”。请问对此有何评论？</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E7%BE%8E%E6%B4%B2/20261229-%E7%BE%8E%E5%9B%BD%E6%B0%91%E4%B8%BB%E5%85%9A%E6%8B%9F%E5%8A%A0%E5%BC%BAai%E7%9B%91%E7%AE%A1-%E9%A9%AC%E6%96%AF%E5%85%8B%E7%AD%89%E4%BA%94%E5%A4%A7%E7%A7%91%E6%8A%80%E5%B7%A8%E5%A4%B4%E6%8E%8C%E9%97%A8%E4%BA%BA%E5%B0%86%E5%87%BA%E5%B8%AD%E5%9B%BD%E4%BC%9A%E5%90%AC%E8%AF%81%E4%BC%9A" target="_blank" rel="noopener noreferrer">美国民主党拟加强AI监管 马斯克等五大科技巨头掌门人将出席国会听证会</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>9 小时前</span></div>
+          <p class="summary">美国一名国会议员宣布，脸书母公司Meta首席执行官扎克伯格、人工智能公司Anthropic首席执行官达里奥、OpenAI首席执行官奥尔特曼、SpaceX首席执行官埃隆·马斯克，以及谷歌母公司Alphabet首席执行官皮查伊，将于明年2月9日出席美国国会听证会，讨论人工智能（AI）监管问题。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gj/2026/12-30/10757228.shtml" target="_blank" rel="noopener noreferrer">SpaceX拟部署605颗卫星打造“月链”地月通信网络，马斯克发声</a></h3>
+          <div class="meta"><span>中新网 · 国际</span><span class="dot">·</span><span>23 分钟前</span></div>
+          <p class="summary">中新网12月30日电 据路透社报道，美国太空探索技术公司(SpaceX)当地时间28日向美国联邦通信委员会提交申请，计划部署605颗卫星，为月球表面及往返地球和月球的航天器提供通信服务。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E6%B3%95%E5%9B%BD%E4%B8%96%E7%95%8C%E6%8A%A5/20261229-%E5%8F%B0%E6%B9%BE%E9%97%AE%E9%A2%98-%E7%89%B9%E6%9C%97%E6%99%AE%E4%B8%8D%E6%96%AD%E5%90%91%E4%B8%AD%E5%9B%BD%E8%AE%A9%E6%AD%A5%EF%BC%8C%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%8F%96%E5%BE%97%E9%87%8D%E8%A6%81%E5%A4%96%E4%BA%A4%E8%83%9C%E5%88%A9" target="_blank" rel="noopener noreferrer">台湾问题：“特朗普不断向中国让步，习近平取得重要外交胜利”</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>7 小时前</span></div>
+          <p class="summary">法国世界报网站周二刊出的文章表示，美国总统特朗普在台湾地位问题上不断向中国让步，习近平取得重要外交胜利。 该报表示，2026年，随着中国国家主席习近平与美国总统特朗普多次会晤，在台湾地位问题上，特朗普在公开讲话中越来越接近中国的立场，特朗普甚至多次表示台湾属于中国。这与美国长期以来维持台海现状、避免明确支持中国大陆控制台湾的政策存在明显的差异。对北京来说，这意味着一项重要的外交成果，也显示出习近平在影响特朗普对台湾问题的认知方面取得了进展。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/049/682.htm" target="_blank" rel="noopener noreferrer">科技巨头竞相招聘公关人才，试图说服社区居民接纳数据中心</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>45 分钟前</span></div>
+          <p class="summary">IT之家 12 月 30 日消息，据《商业内幕》12 月 26 日报道，面对不愿与数据中心为邻的美国民众，科技巨头纷纷 开出高薪招聘公关人才 ，希望说服当地居民接受数据中心落户。 Anthropic、OpenAI、Meta、谷歌、亚马逊和微软的招聘信息显示，科技业“六巨头”都在美国各地的数据中心附近招募公关人员，不少岗位的名称都是“社区联络经理”。 摆在这些新员工面前的任务恐怕并不轻松。AI 热潮推动数据中心建设迅速扩张，他们需要想办法改变美国民众反对在自家门口建设数据中心的态度。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/049/677.htm" target="_blank" rel="noopener noreferrer">《明日方舟：终末地》官宣联名款英伟达 GeForce RTX 5070 显卡</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">IT之家 12 月 30 日消息，这款《明日方舟：终末地》官方在昨日举行的 1 周年庆典暨 2.0 版本前瞻特别节目上宣布， 与 NVIDIA（英伟达）及其合作伙伴们携手打造的联名定制 GeForce RTX 5070 显卡即将上线 。 考虑到“们”这一表述， 未来将推出的联名产品似乎将至少有 2 款 。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gsmarena.com/the_iphone_18_18e_and_air_2_are_rumored_to_launch_in_early_march-news-76104.php" target="_blank" rel="noopener noreferrer">The iPhone 18, 18e and Air 2 are rumored to launch in early March</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>GSMArena</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">Bloomberg’s Mark Gurman has reported that Apple’s first order of business for 2027 is to launch the iPhone 18, iPhone 18e and iPhone Air 2, which will happen in a February-March time frame, roughly speaking.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/57666aba-8ea5-4edf-ae60-21bf45c1bf31?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">How China’s illicit Nvidia chip trade intersects with its AI industry</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">Corporate ties reveal how companies selling smuggled Nvidia chips are building legitimate technology businesses</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/d119bced-b325-4cf8-be99-5f53151d0abd?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Europe struggles to secure place at talks on Russia-Ukraine war</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">EU member states balk at proposed Moscow venue and insist on choosing their own representatives</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/" target="_blank" rel="noopener noreferrer">APOD: 2026 December 30 – Geminids Above the Road to a New Year</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>NASA</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">APOD Science APOD APOD: 2026 December 30 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos!</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two/" target="_blank" rel="noopener noreferrer">Counting Down to 2027: Two</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>NASA</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">A plume of sediment swirls into the shape of the number “2” in Lake Skadar on the Balkan Peninsula.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/nba/news/nba-power-rankings-celtics-jaylen-brown-paul-george/" target="_blank" rel="noopener noreferrer">NBA Power Rankings: Celtics continue to look like geniuses for trading Jaylen Brown</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>5 小时前</span></div>
+          <p class="summary">Meanwhile, Cooper Flagg has the Mavericks roaring into the top five and the Heat are cooling off</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/then-im-like-the-pogacar-of-f1-max-verstappen-jokes-about-yo-yo-racing-in-2026/10885397/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">&quot;The Pogacar of F1&quot; – Max Verstappen jokes about mastering yo-yo racing in 2026</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>15 小时前</span></div>
+          <p class="summary">Although Max Verstappen is certainly no fan of the current Formula 1 regulations, the Dutchman demonstrated in both Las Vegas and Abu Dhabi that he has mastered the energy management game.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.theguardian.com/sport/2026/dec/29/anthony-davis-trade-golden-state-warriors-steph-curry-draymond-green-nba-analysis" target="_blank" rel="noopener noreferrer">Can Anthony Davis give Steph Curry and the Warriors one last shot at an NBA title?</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>The Guardian · Sport</span><span class="dot">·</span><span>8 小时前</span></div>
+          <p class="summary">Trading away Draymond Green is the clearest sign yet that Golden State intend to make the most of what remains of Curry’s extraordinary prime What a career Anthony Davis has had.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.gcores.com/articles/224156" target="_blank" rel="noopener noreferrer">任天堂公布日本2026年NS2及NS游戏下载榜，《宝可梦 Pokopia》登顶NS2榜单</a></h3>
+          <div class="meta"><span>机核</span><span class="dot">·</span><span>5 小时前</span></div>
+          <p class="summary">据 Nintendo Everything 报道，任天堂近日公布了日本2026年 Switch 2 及 Switch 游戏下载量前20名。《宝可梦 Pokopia》登顶 Switch 2 榜单，而初代 Switch 上下载量最高的游戏是《节奏天国 奇迹之星》。完整表单如下： Nintendo Switch 2 宝可梦 Pokopia 斯普拉遁 涂击队 塞尔达传说 时之笛 火焰纹章：万缕千丝 勇者斗恶龙怪物仙境4 枯木国的碧安卡与芙萝拉 勇者斗恶龙VII Reimagined 马力欧卡丁车 世界 怪物猎人：荒野 Ni…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nintendolife.com/news/2026/12/professor-layton-and-the-new-world-of-steam-update-announced-for-switch-1-and-2-here-are-the-patch-notes" target="_blank" rel="noopener noreferrer">Professor Layton And The New World Of Steam Update Announced For Switch 1 &amp; 2, Here Are The Patch Notes</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Nintendo Life</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">A true gentleman always reads the patch notes. If you&#x27;ve been playing Professor Layton and The New World of Steam since its arrival earlier this month, you might be interested to know there&#x27;s a new game update on the way.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/cul/2026/12-30/10757179.shtml" target="_blank" rel="noopener noreferrer">项飙：不给鸡汤，给鸡肉</a></h3>
+          <div class="meta"><span>中新网 · 文化</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">中国新闻周刊记者：徐鹏远</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 14:51（北京时间）</div>
+    <div>部分外媒内容保留英文原文。</div>
+    <details class="errors"><summary>4 个源暂时不可用</summary><pre>ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）
+BBC · Entertainment：请求超时</pre></details>
+  </footer>
+</div>
+</body>
+</html>

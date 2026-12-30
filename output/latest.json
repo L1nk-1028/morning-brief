@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-29T07:24:35.483446+00:00",
-  "total_items": 1392,
+  "generated_at": "2026-12-30T06:51:04.702167+00:00",
+  "total_items": 1448,
   "ok_sources": 47,
   "failed_sources": 4,
   "errors": [
-    "Nature：HTTP 503",
-    "ESPN · F1：返回内容不是 RSS/Atom（）",
     "ESPN · NBA：返回内容不是 RSS/Atom（）",
-    "ESPN · Soccer：返回内容不是 RSS/Atom（）"
+    "ESPN · F1：返回内容不是 RSS/Atom（）",
+    "ESPN · Soccer：返回内容不是 RSS/Atom（）",
+    "BBC · Entertainment：请求超时"
   ],
   "llm_used": false,
   "llm_error": "",
-  "translation_used": true
+  "translation_used": false
 }
