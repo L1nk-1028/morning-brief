@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="晨间简报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon-v4.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<title>晨间简报</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffdf8;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e7e1d6;
+    --accent: #b8451f;
+    --accent-soft: #fbe9df;
+    --shadow: 0 10px 30px rgba(76, 55, 35, .07);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+  header.hero {
+    padding: 18px 20px 20px;
+    background: linear-gradient(135deg, #fffaf1 0%, #fdf1e7 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .date { color: var(--muted); font-size: 14px; margin: 0; }
+  .stats { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+  .top { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 8px; box-shadow: var(--shadow); }
+  .top h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .top ol { list-style: none; margin: 0; padding: 0; }
+  .top li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+  .top li:first-child { border-top: 0; }
+  .top-index { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--accent); padding-top: 3px; min-width: 20px; }
+  .top a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .top a:active { color: var(--accent); }
+  .top-source { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .section { margin-top: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .section-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+  .emoji { margin-right: 7px; }
+  .count { font-size: 11.5px; color: var(--muted); }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(76,55,35,.04); }
+  .item-head { display: flex; gap: 10px; }
+  .item-body { min-width: 0; flex: 1; }
+  .rank { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .item h3 { font-size: 16.5px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+  .title-link { color: var(--ink); text-decoration: none; }
+  .title-link:active { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { opacity: .5; }
+  .summary { color: #4b5563; font-size: 13.5px; margin: 8px 0 0; }
+  .why { margin: 9px 0 0; padding: 7px 9px; background: #faf4e9; border-radius: 8px; color: #6b4b2a; font-size: 12.5px; }
+  .why span { display: inline-block; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .badge { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 9.5px; letter-spacing: .04em; color: #6b7280; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .errors { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
+  .errors pre { white-space: pre-wrap; word-break: break-word; background: #faf7f1; padding: 10px; border-radius: 10px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 36px; }
+    h1 { font-size: 23px; }
+    header.hero { padding: 16px; border-radius: 15px; }
+    .item { padding: 13px 13px; border-radius: 14px; }
+    .item h3 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">DAILY BRIEF</span>
+    <h1>晨间简报</h1>
+    <p class="date">2027年1月2日 · 星期六 · 早上好</p>
+    <p class="stats">约 9 分钟读完 · 48 个信息源 · 1473 条素材中精选</p>
+  </header>
+
+  <section class="top">
+    <h2>⚡ 今日要闻</h2>
+    <ol>
+      <li>
+        <span class="top-index">01</span>
+        <div>
+          <a href="https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?traffic_source=rss" target="_blank" rel="noopener noreferrer">伊朗战争直播：特朗普的美国、以色列对伊朗发动袭击；伊朗伊斯兰革命卫队予以回击</a>
+          <span class="top-source">Al Jazeera</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">02</span>
+        <div>
+          <a href="https://www.rfi.fr/cn/%E6%94%BF%E6%B2%BB/20261231-2026%E5%B9%B4%E7%9A%84%E5%85%B3%E9%94%AE%E8%AF%8D-%E6%88%98%E4%BA%89-%E6%B0%94%E5%80%99%E7%81%BE%E5%AE%B3%E4%B8%8Eai%EF%BC%8C%E5%85%A8%E7%90%83%E5%9C%A8%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7%E4%B8%AD%E8%BF%8E%E6%8E%A52027%E5%B9%B4" target="_blank" rel="noopener noreferrer">2026年的关键词：战争、气候灾害与AI，全球在不确定性中迎接2027年</a>
+          <span class="top-source">法广 · 中文</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">03</span>
+        <div>
+          <a href="https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">分析：特朗普重启伊朗战争，并为与国会的斗争做好准备</a>
+          <span class="top-source">BBC World</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">04</span>
+        <div>
+          <a href="https://www.ft.com/content/b7d2e8a5-a02a-42ac-a1dd-1584455cd311?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">特朗普将自己的政治遗产寄希望于重启伊朗战争</a>
+          <span class="top-source">Financial Times</span>
+        </div>
+      </li>
+      <li>
+        <span class="top-index">05</span>
+        <div>
+          <a href="https://www.ithome.com/1/050/945.htm" target="_blank" rel="noopener noreferrer">马斯克、杨立昆罕见达成共识：没有任何 AI 大模型能实时控制机器人</a>
+          <span class="top-source">IT之家</span>
+        </div>
+      </li></ol>
+  </section>
+
+  
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🇨🇳</span>国内时政</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2027/01-02/10758893.shtml" target="_blank" rel="noopener noreferrer">“中式美学”进入新年贺词，跨越山海走向世界</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">中新社北京1月2日电 (记者 高凯)“电影、电视、短剧里有人生百味，也有家国大义。越来越多的外国友人品中餐、穿汉服、赏京剧，喜欢上中式美学。中国气韵、现代气派、青春气质，让中华文化在守正创新中光彩熠熠。”中国国家主席习近平二〇二七年新年贺词中，一段关于精神生活的表述于寥寥数语中呈现出极具意涵的可感画面。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/gn/2027/01-02/10758939.shtml" target="_blank" rel="noopener noreferrer">习近平同乌兹别克斯坦总统米尔济约耶夫就中乌建交35周年互致贺电</a></h3>
+          <div class="meta"><span>中新网 · 国内</span><span class="dot">·</span><span>1 分钟前</span></div>
+          <p class="summary">新华社快讯：习近平同乌兹别克斯坦总统米尔济约耶夫就中乌建交35周年互致贺电。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🌍</span>国际时政</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations" target="_blank" rel="noopener noreferrer">中东危机直播：据报道，伊朗最高领袖穆吉塔巴·哈梅内伊成为袭击目标；美国在袭击中部署“炸弹之母”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>The Guardian · World</span><span class="dot">·</span><span>12 分钟前</span></div>
+          <p class="summary">The US said it dropped the GBU-43 Massive Ordnance Air Blast munition - considered to be the military’s most powerful non-nuclear bomb - on an island in the strait of Hormuz US and Israel launch airstrikes against Iran as Trump issues new threat What we know s…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E7%BE%8E%E5%9B%BD%E4%B8%93%E6%A0%8F/20270101-%E8%BF%8E%E6%8E%A52027%E5%B9%B4%EF%BC%8C%E7%BE%8E%E5%9B%BD%E5%B0%86%E9%9D%A2%E4%B8%B4%E5%A4%96%E4%BA%A4%E4%B8%8E%E5%86%85%E6%94%BF%E5%A4%9A%E9%87%8D%E6%8C%91%E6%88%98" target="_blank" rel="noopener noreferrer">迎接2027年，美国将面临外交与内政多重挑战</a></h3>
+          <div class="meta"><span>法广 · 中文</span><span class="dot">·</span><span>18 小时前</span></div>
+          <p class="summary">民主党在2026年期中选举后取得国会参众两院控制权，预料将加强监督总统特朗普（Donald Trump）政府，从对华政策、移民执法到国防及外交决策，都可能成为两党角力焦点。国际方面，美中虽透过领导人会晤维持贸易休战，但人工智能（AI）、先进半导体、稀土供应及台湾问题上的竞争持续升高；特朗普与北约欧洲盟友的关系也因关税及安全政策出现裂痕，俄乌战争则看不到持久和平的明确迹象。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.bbc.co.uk/news/articles/cr8661pglw9go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">大卫·米利班德表示，2027年“正演变为充满危险的一年”</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>BBC World</span><span class="dot">·</span><span>45 分钟前</span></div>
+          <p class="summary">The former UK foreign secretary says &quot;no one is really in charge&quot;, pointing to the US strike against Cuba and Russia&#x27;s invasion of Ukraine.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🤖</span>AI · 科技 · 数码</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/050/939.htm" target="_blank" rel="noopener noreferrer">日立、索尼等联手为日本芯片设计“补课”，力争十年培养超 6600 名人才</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">IT之家 1 月 2 日消息，据日经亚洲今天（1 月 2 日）报道，日立、索尼集团等 11 家日本企业将 携手培养芯片设计工程师 ，加入东京科学大学牵头的产官学合作项目。 芯片设计一直被视为 日本半导体产业的短板 ，此举旨在提升日本在该领域的竞争力。 图源：Pixabay 为振兴本土半导体产业，日本政府此前主要把精力放在扩大芯片制造产能上， 既引进台积电赴日建厂，又推动成立了芯片制造商 Rapidus 。 此次，11 家企业将加入东京科学大学牵头的半导体创新与共创平台（SiCA）搭建的合作框架。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ithome.com/1/050/882.htm" target="_blank" rel="noopener noreferrer">继任天堂后，索尼集团旗下 5 家公司向美国政府提起诉讼，要求返还关税</a></h3>
+          <div class="meta"><span>IT之家</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">IT之家 1 月 2 日消息，据外媒 kotaku 报道，索尼集团旗下包括索尼互动娱乐（SIE）在内的 5 家公司，于当地时间 2026 年 12 月 28 日向美国政府提起诉讼，要求尽快全额退还此前缴纳的关税，并支付相应利息。 IT之家获悉，这起诉讼源于美国 2025 年 4 月公布的对等关税政策。当时，美国政府对来自各国的进口商品征收 10% 的基础关税，并根据美国贸易逆差等因素，对部分国家地区进一步提高税率。</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.macrumors.com/2027/01/02/iphone-can-show-you-where-you-went/" target="_blank" rel="noopener noreferrer">您的iPhone可以显示您在2026年去过哪里</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>MacRumors</span><span class="dot">·</span><span>46 分钟前</span></div>
+          <p class="summary">If you can&#x27;t remember the name of a restaurant you visited on vacation in 2026, Apple Maps may have saved it even if you never asked for directions. Open Maps on your iPhone, tap Places, then tap Visited Places .</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">📈</span>财经与市场</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/cdfa4334-6bc9-40e4-bce1-748165357bf0?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">布鲁塞尔将为人工智能时代改革欧盟版权法</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">The European Commission is planning a review of the bloc’s legislation to ensure publishers, musicians and other rights holders get a fair deal</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.ft.com/content/01183fa8-c6a2-4106-98cb-d3b879bd9219?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">特朗普对态度强硬的伊朗豪赌一把</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Financial Times</span><span class="dot">·</span><span>27 分钟前</span></div>
+          <p class="summary">Regime has become more dogmatic and militaristic since the killing of the late supreme leader</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🚀</span>科学 · 太空</h2>
+        <span class="count">2 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/" target="_blank" rel="noopener noreferrer">APOD：2027年1月2日——宇宙中的星系</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>NASA</span><span class="dot">·</span><span>1 小时前</span></div>
+          <p class="summary">APOD Science APOD APOD: 2027 January 2 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos!</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.space.com/space-exploration/missions/artemis-iii-starship-blue-moon-and-more-12-space-missions-to-watch-in-2027" target="_blank" rel="noopener noreferrer">阿耳特弥斯3号、星际飞船、蓝月亮等：2027年值得关注的12项太空任务</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Space.com</span><span class="dot">·</span><span>14 小时前</span></div>
+          <p class="summary">The coming year could bring some major milestones in space exploration, with new spacecraft heading to the moon and Mars, ambitious commercial spaceflight demonstrations and next-generation observatories preparing to open new windows on the universe.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🏅</span>体育 · NBA · F1</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.motorsport.com/f1/news/charles-leclerc-opens-up-on-racing-childhood-hero-lewis-hamilton-and-why-support-ferrari-first-matt/10885865/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-F1&amp;utm_term=News&amp;utm_content=www" target="_blank" rel="noopener noreferrer">夏尔·勒克莱尔敞开心扉，谈论儿时在法拉利车队的赛车偶像刘易斯·汉密尔顿</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Motorsport · F1</span><span class="dot">·</span><span>5 小时前</span></div>
+          <p class="summary">Sharing a Ferrari garage with a seven-time world champion was always going to test even the calmest partnership. After a bruising second season alongside Lewis Hamilton, Charles Leclerc is drawing a clear line between fierce internal competition and the badge…</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.cbssports.com/nba/news/nba-bold-predictions-2027/" target="_blank" rel="noopener noreferrer">2027 年 NBA 大胆预测：繁忙的交易截止日、库珀·弗拉格的崛起、出人意料的冠军等</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>CBS Sports · NBA</span><span class="dot">·</span><span>15 小时前</span></div>
+          <p class="summary">2027 is officially here, which means everyone gets a fresh start (kind of)</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.chinanews.com.cn/ty/2027/01-01/10758645.shtml" target="_blank" rel="noopener noreferrer">万名跑者齐聚F1赛道 2027蒸蒸日上迎新跑鸣笛开赛</a></h3>
+          <div class="meta"><span>中新网 · 体育</span><span class="dot">·</span><span>19 小时前</span></div>
+          <p class="summary">中新网上海1月1日电 (记者 缪璐)2027上海嘉定半程马拉松暨蒸蒸日上迎新跑1日在上海国际赛车场鸣笛开赛。6506名选手从发车直道奔涌而出，在世界一级方程式锦标赛(F1)中国大奖赛的赛道上，用脚步写下新年的第一个“上”字。</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="emoji">🎮</span>游戏 · 动漫 · 文化</h2>
+        <span class="count">3 条</span>
+      </div>
+      
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.esports.net/news/gaming/gamerlegion-down-to-four-players-after-rez-exit-as-luminosity-move-remains-unconfirmed/" target="_blank" rel="noopener noreferrer">REZ离队后，GamerLegion仅剩四名选手，而Luminosity的转会仍未得到确认</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Esports.net</span><span class="dot">·</span><span>33 分钟前</span></div>
+          <p class="summary">GamerLegion have let Fredrik &quot;REZ&quot; Sterner go, shortly after releasing Snax. The team heads toward 2027 a player short, and Luminosity has yet to confirm the Swede&#x27;s reported move.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.nintendolife.com/news/2027/01/video-melty-blood-twi-lumina-official-opening-animation-unveiled" target="_blank" rel="noopener noreferrer">视频：《MELTY BLOOD：TYPE LUMINA》官方开场动画揭幕</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Nintendo Life</span><span class="dot">·</span><span>4 小时前</span></div>
+          <p class="summary">Fighting back this April. The upcoming 2D fighter Melty Blood: Twi-Lumina is on its way to the Switch 1 &amp; 2 this April, and to prepare fans for the next battle, the official opening animation has now been revealed.</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="item">
+      <div class="item-head">
+        
+        <div class="item-body">
+          <h3><a class="title-link" href="https://www.polygon.com/legend-of-zelda-breath-of-the-wild-saved-the-series/" target="_blank" rel="noopener noreferrer">《塞尔达传说：旷野之息》正式拯救了任天堂的系列游戏</a><span class="badge">EN</span></h3>
+          <div class="meta"><span>Polygon</span><span class="dot">·</span><span>3 小时前</span></div>
+          <p class="summary">Two former Nintendo marketing leads said that The Legend of Zelda series was in rough shape before Breath of the Wild.</p>
+          
+        </div>
+      </div>
+    </article>
+    </section>
+
+  <footer>
+    <div>由 Morning Brief 自动生成 · 14:46（北京时间）</div>
+    <div>当前使用备用翻译：英文标题已转为中文；如需 AI 摘要，可在 config.json 接入 DeepSeek。</div>
+    <details class="errors"><summary>3 个源暂时不可用</summary><pre>ESPN · NBA：返回内容不是 RSS/Atom（）
+ESPN · F1：返回内容不是 RSS/Atom（）
+ESPN · Soccer：返回内容不是 RSS/Atom（）</pre></details>
+  </footer>
+</div>
+</body>
+</html>
